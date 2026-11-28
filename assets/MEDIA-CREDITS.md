@@ -1,11 +1,11 @@
 # Media credits — The Railway Age
 
-This project uses selected images hosted by Wikimedia Commons. Please retain attribution when reusing or adapting the project.
+The website loads editorial and heritage imagery from third-party hosts. The pages link to the institutions or source pages where available. Please review the current terms before any commercial reuse.
 
-- **St Pancras railway station** — Fred Romero, Wikimedia Commons, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/). [File page](https://commons.wikimedia.org/wiki/File:London_-_St.Pancras_Station.jpg).
-- **Wright Flyer 1903** — Aviation poseidon, Wikimedia Commons, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). [File page](https://commons.wikimedia.org/wiki/File:Wright_Flyer_1903.jpg).
-- **Early steam locomotive cutaway** — Dionysius Lardner, 1856; public domain. [File page](https://commons.wikimedia.org/wiki/File:Early_steam_locomotive.png).
-- **Trevithick's Penydarren locomotive replica** — The wub, Wikimedia Commons, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). [File page](https://commons.wikimedia.org/wiki/File:Replica_of_Trevithick%27s_Penydarren_locomotive_-_2022-08-22.jpg).
-- **Stephenson's Rocket** — image served from Wikimedia Commons; see its [file record](https://commons.wikimedia.org/wiki/Category:Stephenson%27s_Rocket) for the specific file details and licence.
+- **St Pancras station image** — image source displayed through the Navan St Pancras article. The article is a source reference, not confirmation that the image is freely licensed: https://navan.com/blog/10-things-to-do-at-st-pancras
+- **Trevithick Penydarren locomotive reconstruction** — Museum Wales collection record: https://museum.wales/collections/online/object/9db6503b-914e-32b0-95d8-b20a85cb1a19/Trevithicks-Penydarren-locomotive/
+- **Stephenson's Rocket** — image source found via Amusing Planet's Rainhill Trials feature: https://www.amusingplanet.com/2019/11/the-rainhill-trials.html
+- **Wright Flyer** — National Air and Space Museum object record: https://airandspace.si.edu/collection-objects/1903-wright-flyer/nasm_A19610048000
+- **Steam locomotive sectional diagram** — 19th-century illustration source: https://www.meisterdrucke.uk/fine-art-prints/Unbekannt/730111/Sectional-View-of-a-Mid-19th-Century-Steam-Railway-Locomotive.html
 
-Photographs and illustrations are loaded from Wikimedia Commons at runtime. Their availability and URLs are controlled by the original hosts.
+The site includes graceful visual fallbacks if an external image host is unavailable. Third-party image availability, hotlink permissions and reuse terms remain controlled by their respective owners. Verify licensing independently before commercial publication.
