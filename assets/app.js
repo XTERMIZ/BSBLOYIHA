@@ -188,7 +188,7 @@ $("#collectionSearch")?.addEventListener("input",filterCollection);
 
 // Graceful fallback when a third-party image host is unavailable.
 $(".item .art img").forEach(image=>{
-  image.addEventListener("error",()=>{
+  const showFallback=()=>{
     const holder=image.parentElement;
     if(!holder||holder.dataset.fallbackApplied==="yes")return;
     holder.dataset.fallbackApplied="yes";
@@ -196,7 +196,9 @@ $(".item .art img").forEach(image=>{
     fallback.className="image-fallback";
     fallback.textContent=(image.alt||"Museum object").split(" ").slice(0,3).join(" ");
     holder.replaceChildren(fallback);
-  },{once:true});
+  };
+  image.addEventListener("error",showFallback,{once:true});
+  if(image.complete&&image.naturalWidth===0)showFallback();
 });
 
 // Active navigation state
