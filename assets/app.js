@@ -393,7 +393,7 @@ function renderParts(){
  const d=parts[lang][partIndex];if(!d)return;
  if($("#partTitle"))$("#partTitle").textContent=d[0];
  if($("#partText"))$("#partText").textContent=d[1];
- $$("#partList button").forEach((b,i)=>{b.classList.toggle("active",i===partIndex);const span=b.querySelector("span");b.textContent="";if(span){b.appendChild(span);span.textContent="0"+(i+1)}b.appendChild(document.createTextNode(d[i]?.[0]||parts[lang][i][0]));});
+ $("#partList button").forEach((b,i)=>{b.classList.toggle("active",i===partIndex);const number=document.createElement("span");number.textContent="0"+(i+1);b.replaceChildren(number,document.createTextNode(parts[lang][i][0]));});
 }
 function updateDynamicLabels(){
  const desktop=$("#modeBtn");if(desktop){const on=document.body.classList.contains("desktop-mode");desktop.textContent=lang==="ru"?(on?"▣ РЕЖИМ ПК: ВКЛ":"▣ РЕЖИМ ДЛЯ ПК"):lang==="uz"?(on?"▣ ПК REJIMI: YOQILDI":"▣ KOMPYUTER REJIMI"):(on?"▣ DESKTOP: ON":"▣ DESKTOP MODE")}
@@ -418,7 +418,7 @@ function setLanguage(next){
  };
  document.title=titleMap[lang][page]||titleMap.ru["index.html"];
  const search=$("#collectionSearch");if(search)search.placeholder=lang==="ru"?"Поиск по коллекции…":lang==="uz"?"Kolleksiyadan qidirish…":"Search collection…";
- if(selector)selector.value=lang;
+ if(selector){selector.value=lang;selector.setAttribute("aria-label",lang==="ru"?"Выбрать язык":lang==="uz"?"Tilni tanlash":"Select language");}
  renderTimeline();renderParts();updateDynamicLabels();
  document.body.classList.add("language-changing");
  window.setTimeout(()=>document.body.classList.remove("language-changing"),220);
