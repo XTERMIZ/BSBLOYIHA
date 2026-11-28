@@ -186,6 +186,19 @@ filterButtons.forEach(button=>button.addEventListener("click",()=>{
 }));
 $("#collectionSearch")?.addEventListener("input",filterCollection);
 
+// Graceful fallback when a third-party image host is unavailable.
+$(".item .art img").forEach(image=>{
+  image.addEventListener("error",()=>{
+    const holder=image.parentElement;
+    if(!holder||holder.dataset.fallbackApplied==="yes")return;
+    holder.dataset.fallbackApplied="yes";
+    const fallback=document.createElement("span");
+    fallback.className="image-fallback";
+    fallback.textContent=(image.alt||"Museum object").split(" ").slice(0,3).join(" ");
+    holder.replaceChildren(fallback);
+  },{once:true});
+});
+
 // Active navigation state
 const currentPage=location.pathname.split("/").pop()||"index.html";
 $$(".links a").forEach(link=>{
