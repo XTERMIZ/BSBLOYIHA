@@ -72,3 +72,5 @@ body{background:var(--ivory);color:var(--ink);font-family:var(--sans);letter-spa
 .timeline .photo{background-color:#18323b}
 .item .art img{width:100%;height:100%;object-fit:cover;display:block}
 @media(max-width:850px){.hero{background-position:center,center,58% center,58% center}}
+
+.image-fallback{display:grid;place-items:center;width:100%;height:100%;padding:20px;color:var(--gold2);font:500 22px var(--serif);text-align:center;letter-spacing:.03em;background:radial-gradient(ellipse,#29454d,#10232b 72%)}
