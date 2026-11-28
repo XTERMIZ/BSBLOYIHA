@@ -217,7 +217,7 @@ const page=location.pathname.split("/").pop()||"index.html";
 const storedText=new WeakMap();
 const dictionary={
 ru:{
-"HOME":"ГЛАВНАЯ","CHRONOLOGY":"ХРОНОЛОГИЯ","ANATOMY":"УСТРОЙСТВО","ENGINEERING":"ИНЖЕНЕРИЯ","EVOLUTION":"ЭВОЛЮЦИЯ","AVIATION":"АВИАЦИЯ","COLLECTION":"КОЛЛЕКЦИЯ",
+"LANG":"ЯЗЫК","HOME":"ГЛАВНАЯ","CHRONOLOGY":"ХРОНОЛОГИЯ","ANATOMY":"УСТРОЙСТВО","ENGINEERING":"ИНЖЕНЕРИЯ","EVOLUTION":"ЭВОЛЮЦИЯ","AVIATION":"АВИАЦИЯ","COLLECTION":"КОЛЛЕКЦИЯ",
 "Home":"Главная","Chronology":"Хронология","Anatomy":"Устройство","Engineering":"Инженерия","Evolution":"Эволюция","Aviation":"Авиация","Collection":"Коллекция",
 "A MUSEUM OF MOTION · A DIGITAL HERITAGE EXHIBITION":"МУЗЕЙ ДВИЖЕНИЯ · ЦИФРОВАЯ ИСТОРИЧЕСКАЯ ЭКСПОЗИЦИЯ","The Railway":"Железная дорога","Age of Motion":"Эпоха движения",
 "How steam, steel and human ingenuity changed distance — and the rhythm of everyday life.":"Как пар, сталь и человеческая изобретательность изменили расстояния и сам ритм повседневной жизни.",
@@ -288,7 +288,7 @@ ru:{
 "ARCHIVE":"АРХИВ","Presidential Library":"Президентская библиотека","Historical materials about the Tsarskoye Selo railway.":"Исторические материалы о Царскосельской железной дороге."
 },
 uz:{
-"HOME":"BOSH SAHIFA","CHRONOLOGY":"XRONOLOGIYA","ANATOMY":"TUZILISH","ENGINEERING":"MUHANDISLIK","EVOLUTION":"EVOLYUTSIYA","AVIATION":"AVIATSIYA","COLLECTION":"KOLLEKSIYA",
+"LANG":"TIL","HOME":"BOSH SAHIFA","CHRONOLOGY":"XRONOLOGIYA","ANATOMY":"TUZILISH","ENGINEERING":"MUHANDISLIK","EVOLUTION":"EVOLYUTSIYA","AVIATION":"AVIATSIYA","COLLECTION":"KOLLEKSIYA",
 "Home":"Bosh sahifa","Chronology":"Xronologiya","Anatomy":"Tuzilish","Engineering":"Muhandislik","Evolution":"Evolyutsiya","Aviation":"Aviatsiya","Collection":"Kolleksiya",
 "A MUSEUM OF MOTION · A DIGITAL HERITAGE EXHIBITION":"HARAKAT MUZEYI · RAQAMLI TARIXIY KO‘RGAZMA","The Railway":"Temiryo‘l","Age of Motion":"Harakat davri",
 "How steam, steel and human ingenuity changed distance — and the rhythm of everyday life.":"Bug‘, po‘lat va inson zakovati masofalarni hamda kundalik hayot sur’atini qanday o‘zgartirganini kashf eting.",
