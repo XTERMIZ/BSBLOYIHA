@@ -66,6 +66,7 @@ const mobile=$("#mobileMenu"),menuButton=$("#menuBtn");
 if(mobile&&menuButton)menuButton.addEventListener("click",()=>{mobile.classList.toggle("open");menuButton.setAttribute("aria-expanded",String(mobile.classList.contains("open")));updateInterfaceLabels()});
 const mode=$("#modeBtn");
 try{if(localStorage.getItem("railway-age-desktop-mode")==="on")document.body.classList.add("desktop-mode")}catch(error){}
+updateInterfaceLabels();
 if(mode)mode.addEventListener("click",()=>{document.body.classList.toggle("desktop-mode");try{localStorage.setItem("railway-age-desktop-mode",document.body.classList.contains("desktop-mode")?"on":"off")}catch(error){}updateInterfaceLabels()});
 const progress=$("#pageProgress");function updateProgress(){if(progress){const max=document.documentElement.scrollHeight-innerHeight;progress.style.width=(max>0?scrollY/max*100:0)+"%";}}
 addEventListener("scroll",updateProgress,{passive:true});updateProgress();
