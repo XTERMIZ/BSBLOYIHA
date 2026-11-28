@@ -5,6 +5,7 @@ The exhibition uses photographs and illustrations from Wikimedia Commons and mus
 | Image | Creator / source | Licence |
 |---|---|---|
 | Interior of St Pancras Station | MrsEllacott, Wikimedia Commons | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| Replica of Trevithick's Penydarren locomotive (National Waterfront Museum, 2022) | The wub, Wikimedia Commons | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | Stephenson Rocket at the National Railway Museum, York | Malcolmxl5, Wikimedia Commons | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | Cutaway steam locomotive (No. 3 “Pender”) | Parrot of Doom, Wikimedia Commons | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
 | Early steam locomotive cutaway drawing (1856) | Dionysius Lardner, public-domain historical illustration | Public domain |
@@ -18,6 +19,7 @@ The exhibition uses photographs and illustrations from Wikimedia Commons and mus
 
 ## Source records
 
+- [Trevithick's Penydarren locomotive replica](https://commons.wikimedia.org/wiki/File:Replica_of_Trevithick%27s_Penydarren_locomotive_-_2022-08-22.jpg)
 - [St Pancras station interior](https://commons.wikimedia.org/wiki/File:Interior_of_St_Pancras_Station.jpg)
 - [Stephenson Rocket at the National Railway Museum](https://commons.wikimedia.org/wiki/File:Stephenson_Rocket_at_the_National_Railway_Museum_York_Oct25_01.jpg)
 - [Cutaway steam locomotive](https://commons.wikimedia.org/wiki/File:Cutaway_steam_locomotive.jpg)
