@@ -393,7 +393,7 @@ function renderParts(){
  const d=parts[lang][partIndex];if(!d)return;
  if($("#partTitle"))$("#partTitle").textContent=d[0];
  if($("#partText"))$("#partText").textContent=d[1];
- if(partsList){partsList.querySelectorAll("button").forEach((b,i)=>{b.classList.toggle("active",i===partIndex);const number=document.createElement("span");number.textContent="0"+(i+1);b.replaceChildren(number,document.createTextNode(parts[lang][i][0]));});}
+ const partListElement=$("#partList");if(partListElement){partListElement.querySelectorAll("button").forEach((b,i)=>{b.classList.toggle("active",i===partIndex);const number=document.createElement("span");number.textContent="0"+(i+1);b.replaceChildren(number,document.createTextNode(parts[lang][i][0]));});}
 }
 function updateDynamicLabels(){
  const desktop=$("#modeBtn");if(desktop){const on=document.body.classList.contains("desktop-mode");desktop.textContent=lang==="ru"?(on?"▣ РЕЖИМ ПК: ВКЛ":"▣ РЕЖИМ ДЛЯ ПК"):lang==="uz"?(on?"▣ ПК REJIMI: YOQILDI":"▣ KOMPYUTER REJIMI"):(on?"▣ DESKTOP: ON":"▣ DESKTOP MODE")}
