@@ -15,7 +15,32 @@
 @keyframes bob{50%{transform:translateY(-8px)}}@keyframes plane{50%{transform:translate(35px,-16px) rotate(2deg)}}@keyframes cloud{to{left:115%}}@keyframes glow{to{transform:translate(-2%,2%);opacity:.5}}
 @media(max-width:900px){.nav{padding:0 16px}.links{display:none}.tools{margin-left:auto}.menu{display:block}.mobile{display:flex;flex-direction:column;position:absolute;left:0;right:0;top:78px;background:#081a21fa;padding:8px 18px 14px;max-height:0;overflow:hidden;opacity:0;transition:.35s}.mobile.open{max-height:420px;opacity:1}.mobile a{color:#e8deca;text-decoration:none;padding:12px 5px;border-bottom:1px solid #ffffff18;font-size:11px}.hero{min-height:660px}.wrap{padding:0 20px}.section{padding:74px 0}.cards,.grid2,.timeline,.anatomy{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.timeline .photo{min-height:270px}.timeline-copy{padding:28px}.stage{min-height:320px}.era-grid,.sources{grid-template-columns:1fr}.flight{min-height:540px}.flight-copy{top:8%;left:6%}.aircraft{margin-top:160px}.cards{gap:12px}}
 @media(max-width:500px){.brand{font-size:30px}.mode,.menu{font-size:8px;padding:9px}.hero h1{font-size:65px}.hero p{font-size:23px}.hero-inner{padding:75px 20px 45px}.pagehead{padding:70px 0 48px}.pagehead h1{font-size:56px}.pagehead p,.lead{font-size:21px}.tabs{grid-template-columns:repeat(2,1fr)}.facts{grid-template-columns:1fr}.flight-copy h2{font-size:42px}.stats .stat{padding:16px}.stat strong{font-size:35px}}
-body.desktop-mode{overflow-x:auto}body.desktop-mode .site-shell{min-width:1080px}body.desktop-mode .links{display:flex}body.desktop-mode .menu,body.desktop-mode .mobile{display:none!important}body.desktop-mode .cards{grid-template-columns:repeat(3,1fr)}body.desktop-mode .timeline,body.desktop-mode .anatomy,body.desktop-mode .grid2{grid-template-columns:1.05fr .95fr}
+/* Desktop mode is a wide editorial layout, not a fixed-width page. */
+body.desktop-mode{overflow-x:hidden}
+body.desktop-mode .site-shell{width:100%;min-width:0}
+body.desktop-mode .wrap{max-width:1560px;padding-left:clamp(32px,4vw,72px);padding-right:clamp(32px,4vw,72px)}
+body.desktop-mode .nav{max-width:1680px;padding-left:clamp(28px,3.5vw,64px);padding-right:clamp(28px,3.5vw,64px);gap:clamp(14px,1.6vw,26px)}
+body.desktop-mode .section{padding-top:clamp(104px,8vw,140px);padding-bottom:clamp(104px,8vw,140px)}
+body.desktop-mode .pagehead{padding-top:clamp(100px,8vw,144px);padding-bottom:clamp(76px,6vw,112px)}
+body.desktop-mode .hero-inner{max-width:1560px;padding-top:120px;padding-bottom:92px}
+body.desktop-mode .cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+body.desktop-mode .card{min-height:330px;padding:34px}
+body.desktop-mode .photo-gallery{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+body.desktop-mode .gallery-image{height:clamp(250px,22vw,360px)}
+body.desktop-mode .gallery-card figcaption{padding:25px 26px 28px}
+body.desktop-mode .timeline{grid-template-columns:1.12fr .88fr}
+body.desktop-mode .anatomy{grid-template-columns:1.12fr .88fr}
+body.desktop-mode .grid2{grid-template-columns:1.05fr .95fr;gap:clamp(42px,5vw,84px)}
+body.desktop-mode .photo-feature{gap:clamp(42px,5vw,84px)}
+body.desktop-mode .photo-feature figure img{height:clamp(440px,38vw,600px)}
+body.desktop-mode .timeline-copy{padding:clamp(36px,4vw,64px)}
+body.desktop-mode .stage{min-height:540px}
+body.desktop-mode .lead{max-width:900px;font-size:clamp(23px,2vw,31px)}
+body.desktop-mode .copy{max-width:850px;font-size:14px;line-height:2}
+body.desktop-mode .footer{padding-top:64px;padding-bottom:64px}
+body.desktop-mode .mode{border-color:var(--gold2);background:#c6a16a1c;box-shadow:inset 0 0 0 1px #c6a16a22}
+body.desktop-mode .mode[aria-pressed="true"]{background:var(--gold);color:#10242a}
+
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}.reveal{opacity:1;transform:none}}
 
 /* THE RAILWAY AGE — refined heritage visual system */
@@ -171,4 +196,37 @@ body[data-page="aviation"] .flight .aircraft{opacity:.58;mix-blend-mode:multiply
  .gallery-card figcaption strong{font-size:25px}
  .photo-feature figure img{height:255px}
  .hero{background-position:center,center,58% center!important}
+}
+
+/* Desktop-mode responsiveness: maintain the wider composition without clipping controls. */
+@media(max-width:1100px){
+ body.desktop-mode .wrap{padding-left:28px;padding-right:28px}
+ body.desktop-mode .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+ body.desktop-mode .photo-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
+ body.desktop-mode .card{min-height:290px;padding:26px}
+}
+@media(max-width:900px){
+ body.desktop-mode .nav{padding-left:16px;padding-right:16px}
+ body.desktop-mode .links{display:none}
+ body.desktop-mode .menu{display:block}
+ body.desktop-mode .mobile{display:flex}
+ body.desktop-mode .section{padding-top:76px;padding-bottom:76px}
+ body.desktop-mode .timeline{grid-template-columns:1fr}
+ body.desktop-mode .timeline .photo{min-height:300px}
+ body.desktop-mode .anatomy{grid-template-columns:1fr}
+ body.desktop-mode .stage{min-height:360px}
+ body.desktop-mode .grid2{grid-template-columns:1fr}
+ body.desktop-mode .photo-feature,body.desktop-mode .photo-feature.reverse{grid-template-columns:1fr}
+ body.desktop-mode .photo-feature.reverse figure{order:0}
+ body.desktop-mode .photo-feature figure img{height:340px}
+ body.desktop-mode .pagehead{padding-top:76px;padding-bottom:58px}
+}
+@media(max-width:620px){
+ body.desktop-mode .wrap{padding-left:20px;padding-right:20px}
+ body.desktop-mode .cards,body.desktop-mode .photo-gallery{grid-template-columns:1fr}
+ body.desktop-mode .gallery-image{height:235px}
+ body.desktop-mode .section{padding-top:66px;padding-bottom:66px}
+ body.desktop-mode .card{min-height:260px;padding:24px}
+ body.desktop-mode .stage{min-height:300px}
+ body.desktop-mode .photo-feature figure img{height:255px}
 }
