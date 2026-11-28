@@ -74,3 +74,40 @@ body{background:var(--ivory);color:var(--ink);font-family:var(--sans);letter-spa
 @media(max-width:850px){.hero{background-position:center,center,58% center,58% center}}
 
 .image-fallback{display:grid;place-items:center;width:100%;height:100%;padding:20px;color:var(--gold2);font:500 22px var(--serif);text-align:center;letter-spacing:.03em;background:radial-gradient(ellipse,#29454d,#10232b 72%)}
+
+
+/* Language selector */
+.language-control{display:flex;align-items:center;gap:6px;margin-left:7px;padding:5px 8px;border:1px solid #c6a16a72;background:#c6a16a0c}
+.language-label{font-size:8px;letter-spacing:.14em;color:#c9b284;font-weight:700}
+.language-control select{appearance:none;border:0;outline:0;background:transparent;color:#f0dfbd;font:700 10px var(--sans);letter-spacing:.12em;padding:5px 15px 5px 3px;cursor:pointer;background-image:linear-gradient(45deg,transparent 50%,#d7bd91 50%),linear-gradient(135deg,#d7bd91 50%,transparent 50%);background-position:calc(100% - 6px) 9px,calc(100% - 2px) 9px;background-size:4px 4px,4px 4px;background-repeat:no-repeat}
+.language-control select option{background:#0b2028;color:#f4ead7}
+.language-control:focus-within{border-color:var(--gold2);box-shadow:0 0 0 2px #c6a16a20}
+body.language-changing .site-shell{animation:languageFade .22s ease}
+body.page-leaving:after{content:"";position:fixed;inset:0;background:#081a21;z-index:1000;pointer-events:none;animation:curtainIn .22s ease both}
+/* Subtle museum motion — content remains visible even when scripts or observers are unavailable. */
+.hero-inner{animation:heroEntrance 1.05s cubic-bezier(.2,.75,.25,1) both}
+.hero .plane,.flight .aircraft{will-change:transform}
+.hero .plane{animation:planeGlide 14s ease-in-out infinite}
+.flight .aircraft{animation:aircraftFloat 11s ease-in-out infinite}
+.hero{background-size:cover,cover,cover,cover;animation:heroImageDrift 24s ease-in-out infinite alternate}
+.reveal.visible{animation:sectionRise .85s cubic-bezier(.2,.75,.25,1) both}
+.cards>.card,.cards>.item{animation:cardSettle .75s cubic-bezier(.2,.75,.25,1) both}
+.cards>.card:nth-child(2),.cards>.item:nth-child(2){animation-delay:.06s}
+.cards>.card:nth-child(3),.cards>.item:nth-child(3){animation-delay:.12s}
+.cards>.card:nth-child(4),.cards>.item:nth-child(4){animation-delay:.18s}
+.cards>.card:nth-child(5),.cards>.item:nth-child(5){animation-delay:.24s}
+.cards>.card:nth-child(6),.cards>.item:nth-child(6){animation-delay:.30s}
+.card,.item,.era,.btn,.photo,.art img{transition-timing-function:cubic-bezier(.2,.75,.25,1)}
+.item .art img{transition:transform .75s cubic-bezier(.2,.75,.25,1),filter .6s}
+.card:focus-visible,.btn:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+@keyframes heroEntrance{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes sectionRise{from{opacity:.55;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes cardSettle{from{transform:translateY(13px);opacity:.88}to{transform:translateY(0);opacity:1}}
+@keyframes planeGlide{0%,100%{transform:translate3d(0,0,0) rotate(-3deg)}50%{transform:translate3d(-30px,18px,0) rotate(1deg)}}
+@keyframes aircraftFloat{0%,100%{transform:translate3d(-8px,8px,0) rotate(-2deg)}50%{transform:translate3d(24px,-15px,0) rotate(2deg)}}
+@keyframes heroImageDrift{0%{background-position:center,center,center 43%}100%{background-position:center,center,center 57%}}
+@keyframes languageFade{0%{opacity:.82;filter:blur(1px)}100%{opacity:1;filter:blur(0)}}
+@keyframes curtainIn{from{opacity:0}to{opacity:1}}
+@media(max-width:1120px){.language-control{margin-left:auto}.language-label{display:none}.language-control select{padding-left:4px}}
+@media(max-width:850px){.language-control{margin-left:auto;padding:4px 6px}.language-control select{font-size:10px}.language-control select option{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.hero-inner,.hero,.hero .plane,.flight .aircraft,.reveal.visible,.cards>.card,.cards>.item{animation:none!important}.item .art img{transition:none!important}body.language-changing .site-shell{animation:none}}
