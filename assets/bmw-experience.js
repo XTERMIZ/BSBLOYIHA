@@ -360,7 +360,7 @@
     $("#bmwNightToggle")?.addEventListener("change",e=>{
       night=e.target.checked;
       scene.background.set(night?0x040d15:0x071820);
-      ambient.intensity=night?.72:1.65;key.intensity=night?.65:2.6;fill.intensity=night?1.55:1.2;plazaGlow.intensity=night?3.4:0;
+      ambient.intensity=night?0.72:1.65;key.intensity=night?0.65:2.6;fill.intensity=night?1.55:1.2;plazaGlow.intensity=night?3.4:0;
       mat.lit.emissiveIntensity=night?1.65:.22;
     });
     $("#bmwExplodedToggle")?.addEventListener("change",e=>{
