@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><meta content="#081a21" name="theme-color"/><meta content="A curated BMW automobile museum: iconic models from the first BMW 3/15 PS to the latest Neue Klasse, with an interactive 3D rotunda concept." name="description"/><title>The BMW Car Museum | The Railway Age</title><link href="assets/styles.css?v=20261128-i" rel="stylesheet"/><style>
+/* Standalone BMW Museum page: retain the Railway Age heritage palette and editorial serif. */
+.bmw-page{overflow:hidden;background:var(--cream);color:var(--ink)}
+.bmw-page h1,.bmw-page h2,.bmw-page h3,.bmw-page h4{font-family:var(--serif);font-weight:400}
+.bmw-page em{font-style:normal;color:#c6a16a}
+.bmw-page-hero{background:#081a21;color:var(--cream);padding:57px 0 28px}
+.bmw-hero-kicker,.bmw-hero-bottom{display:flex;justify-content:space-between;gap:14px;color:#c8b68e;font-size:8px;letter-spacing:.18em;text-transform:uppercase}
+.bmw-hero-layout{display:grid;grid-template-columns:.9fr 1.1fr;gap:34px;align-items:center;padding:35px 0 34px}
+.bmw-hero-copy h1{font-size:clamp(58px,8vw,104px);line-height:.9;letter-spacing:-.07em;margin:18px 0 24px}
+.bmw-hero-copy h1 em{color:#e3c38e}
+.bmw-hero-copy>p{font:17px/1.7 var(--serif);color:#c9c0ae;max-width:480px;margin:0}
+.bmw-hero-actions{display:flex;gap:21px;align-items:center;flex-wrap:wrap;margin-top:32px}
+.bmw-cta{display:flex;align-items:center;gap:30px;background:#c6a16a;color:#081a21;padding:14px 17px;font-size:9px;letter-spacing:.14em;text-decoration:none}
+.bmw-cta b{font-size:17px;font-weight:400}
+.bmw-quiet-link{font-size:8px;letter-spacing:.15em;color:#d4c7ad;text-decoration:none;border-bottom:1px solid #c6a16a66;padding-bottom:5px}
+.bmw-hero-visual{height:430px;position:relative;background:#102a33;overflow:hidden;border:1px solid #c6a16a55}
+.bmw-hero-visual img{width:100%;height:100%;object-fit:cover;filter:sepia(.16) saturate(.7);opacity:.84}
+.bmw-hero-image-label{position:absolute;left:0;right:0;bottom:0;padding:44px 20px 18px;background:linear-gradient(0deg,#081a21eF,transparent);display:flex;flex-direction:column;gap:5px}
+.bmw-hero-image-label span{font-size:8px;letter-spacing:.16em;color:#e3c38e}
+.bmw-hero-image-label strong{font:italic 24px var(--serif);font-weight:400;color:#f3ead8}
+.bmw-hero-image-index{position:absolute;right:14px;top:14px;border:1px solid #f2e8d455;padding:7px 9px;font-size:8px;letter-spacing:.14em;color:#f2e8d4}
+.bmw-hero-bottom{border-top:1px solid #c6a16a55;padding-top:13px}
+.bmw-page .section{padding-top:86px;padding-bottom:86px}
+.bmw-section-intro{display:grid;grid-template-columns:1fr .8fr;gap:38px;align-items:end;margin-bottom:34px}
+.bmw-section-intro h2{font-size:clamp(40px,5.4vw,68px);line-height:.97;letter-spacing:-.055em;margin:13px 0 0}
+.bmw-section-intro h2 em{color:#8e4939}
+.bmw-section-intro>p{font:16px/1.7 var(--serif);color:var(--muted);max-width:510px;margin:0 0 4px}
+.bmw-section-intro .eyebrow.light{color:#e3c38e}
+.bmw-building{background:#081a21;color:#f2e8d4}
+.bmw-building .bmw-section-intro>p{color:#c4b99f}
+.bmw-building .bmw-section-intro h2 em{color:#e3c38e}
+.bmw-3d-layout{display:grid;grid-template-columns:1.4fr .6fr;gap:18px;align-items:stretch}
+.bmw-3d-stage{min-height:560px;position:relative;overflow:hidden;border:1px solid #c6a16a55;background:radial-gradient(ellipse at 50% 45%,#183943 0%,#0d252e 48%,#071820 100%)}
+.bmw-3d-stage:before{content:'';position:absolute;inset:0;background-image:linear-gradient(#d7c49a0b 1px,transparent 1px),linear-gradient(90deg,#d7c49a0b 1px,transparent 1px);background-size:36px 36px;mask-image:linear-gradient(transparent,#000 18%,#000 85%,transparent);pointer-events:none}
+.bmw-stage-topline,.bmw-stage-bottomline{position:absolute;left:15px;right:15px;display:flex;justify-content:space-between;gap:10px;z-index:3;color:#c7b894;font-size:7px;letter-spacing:.15em;text-transform:uppercase;pointer-events:none}
+.bmw-stage-topline{top:14px}.bmw-stage-bottomline{bottom:13px;color:#b4a98f}
+#bmw3dCanvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:none;outline:none}
+#bmw3dCanvas:active{cursor:grabbing}
+.bmw-3d-fallback{position:absolute;inset:48px 15px 45px;display:grid;place-items:center;align-content:center;gap:10px;color:#d4c8b0;text-align:center}
+.bmw-3d-fallback svg{width:100%;max-height:410px}
+.bmw-3d-fallback p{font-size:10px;color:#c4b99f}
+.bmw-3d-controls{padding:24px 22px;border-top:1px solid #c6a16a88;border-bottom:1px solid #c6a16a88;display:flex;flex-direction:column;justify-content:space-between;min-height:560px}
+.bmw-controls-number{font-size:8px;letter-spacing:.17em;color:#e3c38e}
+.bmw-3d-controls h3{font-size:clamp(30px,3.5vw,43px);line-height:1.02;margin:25px 0 14px}
+.bmw-3d-controls>p{font-size:12px;line-height:1.8;color:#c4b99f;margin:0;max-width:320px}
+.bmw-control-buttons{display:flex;flex-direction:column;margin:26px 0 22px}
+.bmw-control-buttons button{display:flex;justify-content:space-between;gap:12px;align-items:center;background:transparent;border:0;border-top:1px solid #c6a16a55;padding:15px 0;color:#f2e8d4;text-align:left;font-size:8px;letter-spacing:.13em}
+.bmw-control-buttons button:last-child{border-bottom:1px solid #c6a16a55}
+.bmw-control-buttons button:hover{color:#e3c38e}
+.bmw-control-buttons b{font-size:16px;font-weight:400;color:#e3c38e}
+.bmw-build-legend{display:grid;grid-template-columns:1fr 1fr;gap:12px 8px}
+.bmw-build-legend>div{display:flex;align-items:center;gap:8px;color:#bdb29d;font-size:8px;letter-spacing:.08em}
+.bmw-dot{width:7px;height:7px;display:inline-block;border-radius:50%}
+.dot-base{background:#b4a17c}.dot-level{background:#d9d0bd}.dot-glass{background:#93bdc1}.dot-ramp{background:#e3c38e}
+.bmw-model-disclaimer{font-size:9px;line-height:1.65;color:#a99e88;margin-top:16px;max-width:900px}
+.bmw-origins{background:#f8f1e4}
+.bmw-origin-feature{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:center;background:#fffaf0;border:1px solid var(--line);padding:16px}
+.bmw-origin-feature figure{margin:0;position:relative;height:340px;background:#d6cbb9}
+.bmw-origin-feature figure img{width:100%;height:100%;object-fit:cover;display:block;filter:sepia(.14) saturate(.76)}
+.bmw-origin-feature figcaption{position:absolute;left:0;bottom:0;background:#081a21e8;color:#f2e8d4;padding:9px 12px;font-size:7px;letter-spacing:.14em}
+.bmw-origin-copy{padding:22px 28px}
+.bmw-origin-copy>span{font-size:9px;letter-spacing:.16em;color:#8e4939}
+.bmw-origin-copy h3{font-size:34px;margin:12px 0}
+.bmw-origin-copy p{font-size:13px;line-height:1.8;color:var(--muted);margin:0 0 22px}
+.bmw-origin-copy a{font-size:8px;letter-spacing:.13em;color:#8e4939;text-decoration:none;border-top:1px solid var(--line);padding-top:13px;display:block}
+.bmw-models{background:#f2e8d4}
+.bmw-model-filters{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 22px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:13px 0}
+.bmw-model-filters button{font:700 8px var(--sans);letter-spacing:.12em;color:#655b4d;background:transparent;border:1px solid #b9a98c;padding:9px 11px;transition:.2s}
+.bmw-model-filters button:hover,.bmw-model-filters button.active{color:#f7efdf;background:#102a33;border-color:#102a33}
+.bmw-car-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.bmw-car-card{background:#fbf6ec;border:1px solid #d0c2a7;min-width:0;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
+.bmw-car-card:hover{transform:translateY(-4px);box-shadow:0 12px 30px #15282c18}
+.bmw-car-card[hidden]{display:none}
+.bmw-car-photo{height:220px;position:relative;overflow:hidden;background:#d2c8b7}
+.bmw-car-photo img{width:100%;height:100%;display:block;object-fit:cover;filter:saturate(.78) sepia(.1);transition:transform .6s}
+.bmw-car-card:hover .bmw-car-photo img{transform:scale(1.035)}
+.bmw-car-photo>span{position:absolute;left:0;bottom:0;background:#081a21e8;color:#f2e8d4;padding:8px 10px;font-size:7px;letter-spacing:.14em}
+.bmw-car-info{padding:17px 17px 18px;display:flex;flex-direction:column;flex:1}
+.bmw-car-year{font:italic 13px var(--serif);color:#987447}
+.bmw-car-info h3{font-size:23px;line-height:1.08;margin:8px 0 9px}
+.bmw-car-info p{font-size:10px;line-height:1.7;color:var(--muted);margin:0 0 15px;flex:1}
+.bmw-car-info a{font-size:7px;letter-spacing:.14em;color:#8e4939;text-decoration:none;border-top:1px solid #d0c2a7;padding-top:11px}
+.bmw-no-results{padding:25px;color:var(--muted);font:italic 18px var(--serif)}
+.bmw-alpina-section{background:#091b24;color:#f4ead7}
+.bmw-alpina-layout{display:grid;grid-template-columns:.8fr 1.2fr;gap:55px;align-items:center}
+.bmw-alpina-mark{padding:35px 20px;border:1px solid #c6a16a55;text-align:center;position:relative}
+.bmw-alpina-mark:before,.bmw-alpina-mark:after{content:'';position:absolute;left:12%;right:12%;height:1px;background:#c6a16a66}
+.bmw-alpina-mark:before{top:15px}.bmw-alpina-mark:after{bottom:15px}
+.bmw-alpina-small{font-size:7px;letter-spacing:.18em;color:#c8b68e}
+.bmw-alpina-word{font:clamp(44px,6vw,72px)/1 var(--serif);letter-spacing:.12em;color:#e3c38e;margin:25px 0}
+.bmw-alpina-line{height:2px;width:65%;margin:auto;background:linear-gradient(90deg,transparent,#e3c38e,transparent)}
+.bmw-alpina-tag{font-size:8px;letter-spacing:.19em;color:#c8b68e;margin-top:18px}
+.bmw-alpina-copy .eyebrow{color:#e3c38e}
+.bmw-alpina-copy h2{font-size:clamp(38px,4.7vw,59px);line-height:.98;letter-spacing:-.05em;margin:12px 0 17px}
+.bmw-alpina-copy h2 em{color:#e3c38e}
+.bmw-alpina-copy>p{font-size:13px;line-height:1.8;color:#c6bcaa;max-width:620px;margin:0 0 18px}
+.bmw-alpina-models{display:flex;flex-wrap:wrap;gap:7px;margin:20px 0}
+.bmw-alpina-models span{border:1px solid #c6a16a66;color:#e3c38e;padding:8px 10px;font-size:8px;letter-spacing:.13em}
+.bmw-alpina-copy .bmw-alpina-update{font:italic 13px/1.6 var(--serif);color:#c7b48f;border-left:2px solid #c6a16a;padding-left:13px;margin:17px 0}
+.bmw-alpina-link{display:inline-block;color:#e3c38e;text-decoration:none;border-top:1px solid #c6a16a66;padding-top:14px;font-size:8px;letter-spacing:.14em;margin-top:7px}
+.bmw-end{background:#fbf5e9}
+.bmw-end-wrap{text-align:center;max-width:800px}
+.bmw-end h2{font-size:clamp(49px,7vw,82px);line-height:.93;letter-spacing:-.06em;margin:14px 0 17px}
+.bmw-end h2 em{color:#8e4939}
+.bmw-end p{font:16px/1.7 var(--serif);color:var(--muted);max-width:580px;margin:0 auto 23px}
+.bmw-end-link{display:inline-block;background:#102a33;color:#f2e8d4;padding:14px 18px;font-size:8px;letter-spacing:.14em;text-decoration:none}
+@media(max-width:900px){.bmw-hero-layout{grid-template-columns:1fr;gap:24px}.bmw-hero-visual{height:350px}.bmw-section-intro{grid-template-columns:1fr;gap:17px}.bmw-3d-layout{grid-template-columns:1fr}.bmw-3d-stage{min-height:500px}.bmw-3d-controls{min-height:0;gap:20px}.bmw-origin-feature{grid-template-columns:1fr}.bmw-origin-feature figure{height:300px}.bmw-car-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.bmw-alpina-layout{grid-template-columns:1fr;gap:28px}.bmw-alpina-mark{max-width:450px;margin:auto;width:100%}}
+@media(max-width:560px){.bmw-page-hero{padding-top:40px}.bmw-hero-kicker,.bmw-hero-bottom{font-size:6px}.bmw-hero-layout{padding:26px 0}.bmw-hero-copy h1{font-size:60px}.bmw-hero-copy>p{font-size:15px}.bmw-hero-visual{height:250px}.bmw-hero-image-label strong{font-size:19px}.bmw-page .section{padding-top:62px;padding-bottom:62px}.bmw-3d-stage{min-height:390px}.bmw-stage-topline,.bmw-stage-bottomline{font-size:6px;left:9px;right:9px}.bmw-stage-bottomline span:last-child{max-width:58%;text-align:right}.bmw-3d-controls{padding:20px 16px}.bmw-build-legend{grid-template-columns:1fr 1fr}.bmw-origin-feature{padding:10px}.bmw-origin-feature figure{height:235px}.bmw-origin-copy{padding:15px 8px}.bmw-car-grid{grid-template-columns:1fr}.bmw-car-photo{height:220px}.bmw-model-filters{gap:5px}.bmw-model-filters button{font-size:7px;padding:8px}.bmw-hero-actions{gap:15px}.bmw-hero-bottom{gap:7px}.bmw-end h2{font-size:55px}}
+@media(prefers-reduced-motion:reduce){.bmw-car-card,.bmw-car-photo img{transition:none!important}}
+</style><style>.bmw-photo-fallback{display:grid;place-items:center;width:100%;height:100%;padding:22px;text-align:center;color:#e3c38e;background:radial-gradient(ellipse,#29454d,#10232b 72%);font:italic 21px var(--serif)}</style></head><body data-page="bmw.html"><div class="site-shell"><div class="progress" id="pageProgress"></div><header class="top"><nav class="nav"><a class="brand" href="index.html"><span class="brand-mark">RA</span><span class="brand-type"><small>THE</small> RAILWAY AGE</span></a><div class="links"><a href="index.html">HOME</a><a href="timeline.html">CHRONOLOGY</a><a href="anatomy.html">ANATOMY</a><a href="engineering.html">ENGINEERING</a><a href="evolution.html">EVOLUTION</a><a href="aviation.html">AVIATION</a><a href="collection.html">COLLECTION</a><a href="bmw.html">BMW MUSEUM</a></div><div class="language-control"><label class="language-label" for="languageSelect">LANG</label><select aria-label="Select language" id="languageSelect"><option value="ru">RU</option><option value="en">EN</option><option value="uz">UZ</option></select></div><div class="tools"><button class="mode" id="modeBtn">▣ DESKTOP MODE</button><button class="menu" id="menuBtn">☰ MENU</button></div></nav><div class="mobile" id="mobileMenu"><a href="index.html">Home</a><a href="timeline.html">Chronology</a><a href="anatomy.html">Anatomy</a><a href="engineering.html">Engineering</a><a href="evolution.html">Evolution</a><a href="aviation.html">Aviation</a><a href="collection.html">Collection</a><a href="bmw.html">BMW Museum</a></div></header><main class="bmw-page">
+<section class="bmw-page-hero">
+<div class="wrap">
+<div class="bmw-hero-kicker"><span data-bmw-page="heroKicker">A SEPARATE COLLECTION · 1929—TODAY</span><span>THE RAILWAY AGE / 08</span></div>
+<div class="bmw-hero-layout">
+<div class="bmw-hero-copy">
+<div class="eyebrow light" data-bmw-page="heroEyebrow">THE AUTOMOBILE MUSEUM</div>
+<h1><span data-bmw-page="heroTitle1">The BMW</span><br/><em data-bmw-page="heroTitle2">car story.</em></h1>
+<p data-bmw-page="heroText">From the first small BMW to the V12 flagships, M legends, ALPINA rarities and electric Neue Klasse. A curated journey through the cars that made the marque.</p>
+<div class="bmw-hero-actions"><a class="bmw-cta" href="#bmw-models"><span data-bmw-page="exploreCars">EXPLORE THE COLLECTION</span><b>↘</b></a><a class="bmw-quiet-link" data-bmw-page="seeBuilding" href="#bmw-building">SEE THE MUSEUM MODEL</a></div>
+</div>
+<div class="bmw-hero-visual">
+<img alt="Seven generations of the BMW 7 Series displayed together" decoding="async" loading="eager" src="https://mediapool.bmwgroup.com/cache/P9/202212/P90490720/P90490720-7-generations-bmw-7-series-automobile-bavaria-bneasa-bucharest-12-2022-3341px.jpg"/>
+<div class="bmw-hero-image-label"><span>SEVEN GENERATIONS</span><strong>One evolving idea of luxury.</strong></div>
+<div class="bmw-hero-image-index">FIG. 08—01</div>
+</div>
+</div>
+<div class="bmw-hero-bottom"><span>BMW · M · BMW ALPINA</span><span>CLASSIC / PERFORMANCE / LUXURY / ELECTRIC</span></div>
+</div>
+</section>
+<section class="bmw-building section dark" id="bmw-building">
+<div class="wrap">
+<div class="bmw-section-intro reveal">
+<div><div class="eyebrow light" data-bmw-page="buildingKicker">ARCHITECTURE IN MOTION</div><h2 data-bmw-page="buildingTitle">Watch the museum<br/><em>take shape.</em></h2></div>
+<p data-bmw-page="buildingIntro">A rotunda-inspired exhibition concept, assembled level by level. Drag the model to rotate it, use the wheel to zoom, or replay the construction sequence.</p>
+</div>
+<div class="bmw-3d-layout">
+<div class="bmw-3d-stage" id="bmw3dStage">
+<div class="bmw-stage-topline"><span>3D ARCHITECTURAL STUDY</span><span>ROTUNDA / SPIRAL ROUTE</span></div>
+<canvas aria-label="Interactive 3D concept model of a circular BMW-inspired museum building. Drag to rotate; use the mouse wheel to zoom." id="bmw3dCanvas"></canvas>
+<div class="bmw-3d-fallback" hidden="" id="bmw3dFallback">
+<svg aria-label="Static architectural illustration of a circular rotunda and spiral museum ramp" role="img" viewbox="0 0 620 430"><g fill="none" stroke="#c6a16a"><ellipse cx="310" cy="350" rx="220" ry="48"></ellipse><ellipse cx="310" cy="350" rx="175" ry="35"></ellipse><path d="M135 180 C135 125 215 90 310 90 C405 90 485 125 485 180 L485 330 C485 370 405 400 310 400 C215 400 135 370 135 330Z" stroke-width="2"></path><path d="M135 180 C135 220 215 250 310 250 C405 250 485 220 485 180 M135 235 C135 275 215 305 310 305 C405 305 485 275 485 235 M135 290 C135 330 215 360 310 360 C405 360 485 330 485 290"></path><path d="M150 320 C230 370 390 370 462 310 C515 265 455 215 365 230 C270 245 180 220 186 170 C190 130 250 115 310 112" stroke-linecap="round" stroke-width="12"></path></g><text fill="#e3c38e" font-size="11" letter-spacing="3" text-anchor="middle" x="310" y="418">ROTUNDA · CONCEPT MODEL</text></svg>
+<p data-bmw-page="fallbackText">A static architectural preview is shown because the 3D engine could not start.</p>
+</div>
+<div class="bmw-stage-bottomline"><span data-bmw-page="buildReady" id="bmwBuildStatus">MODEL READY · DRAG TO ROTATE</span><span>CONCEPTUAL MODEL · NOT A CONSTRUCTION DRAWING</span></div>
+</div>
+<aside class="bmw-3d-controls">
+<div class="bmw-controls-number">01 / 03</div>
+<h3 data-bmw-page="controlsTitle">The building<br/>in layers.</h3>
+<p data-bmw-page="controlsText">The concept is organised around a central rotunda, open exhibition decks and a continuous spiral route.</p>
+<div class="bmw-control-buttons"><button id="bmwBuildBtn" type="button"><span data-bmw-page="buildBtn">PLAY BUILD ANIMATION</span><b>↗</b></button><button id="bmwAutoBtn" type="button"><span data-bmw-page="rotateBtn">PAUSE ROTATION</span><b>Ⅱ</b></button><button id="bmwResetBtn" type="button"><span data-bmw-page="resetBtn">RESET 3D VIEW</span><b>⟲</b></button></div>
+<div class="bmw-build-legend"><div><i class="bmw-dot dot-base"></i><span data-bmw-page="legendBase">01 · Foundation</span></div><div><i class="bmw-dot dot-level"></i><span data-bmw-page="legendFloors">02 · Exhibition levels</span></div><div><i class="bmw-dot dot-glass"></i><span data-bmw-page="legendShell">03 · Glass envelope</span></div><div><i class="bmw-dot dot-ramp"></i><span data-bmw-page="legendRamp">04 · Spiral route</span></div></div>
+</aside>
+</div>
+<div class="bmw-model-disclaimer" data-bmw-page="modelDisclaimer">The 3D scene is an original educational concept inspired by circular museum architecture. It is not an official BMW Museum building model or an architectural specification.</div>
+</div>
+</section>
+<section class="bmw-origins section paper">
+<div class="wrap">
+<div class="bmw-section-intro reveal">
+<div><div class="eyebrow" data-bmw-page="originsKicker">THE BEGINNING · 1929</div><h2 data-bmw-page="originsTitle">It started<br/><em>with a small car.</em></h2></div>
+<p data-bmw-page="originsIntro">BMW’s car story begins with the 3/15 PS. The models that followed turned a modest start into a language of engineering, character and design.</p>
+</div>
+<div class="bmw-origin-feature reveal">
+<figure><img alt="Historic red BMW 3/15 PS displayed at the BMW Museum" loading="lazy" src="https://d62-a.sdn.cz/d_62/c_img_E_F/Eq1D/bmw-werk-welt-muzeum-mnichov-motorsport-classic-veteran-historik-moderna.jpeg?fl=cro%2C0%2C0%2C1920%2C1440%7Cres%2C1200%2C%2C1%7Cjpg%2C80%2C%2C1"/><figcaption>THE FIRST BMW-BADGED PRODUCTION CAR</figcaption></figure>
+<div class="bmw-origin-copy"><span>1929—1932</span><h3>BMW 3/15 PS DA 2</h3><p data-bmw-page="originText">The first automobile to carry the BMW emblem entered production in 1929. Based on the Dixi small car, it introduced BMW to a new world: the automobile.</p><a data-bmw-page="archive315" href="https://www.bmwgroup-classic.com/en/models/bmw-classics/product-description-page.ad-62-1.bmw-3-15-ps-da-2-model.html" rel="noopener" target="_blank">BMW GROUP CLASSIC MODEL RECORD ↗</a></div>
+</div>
+</div>
+</section>
+<section class="bmw-models section" id="bmw-models">
+<div class="wrap">
+<div class="bmw-section-intro reveal">
+<div><div class="eyebrow" data-bmw-page="modelsKicker">THE CURATOR’S SELECTION</div><h2 data-bmw-page="modelsTitle">Icons across<br/><em>the decades.</em></h2></div>
+<p data-bmw-page="modelsIntro">A selection of landmark BMW automobiles — from the first production car to luxury flagships, M cars, ALPINA rarities and modern electric models.</p>
+</div>
+<div aria-label="Filter BMW models" class="bmw-model-filters" id="bmwModelFilters" role="group">
+<button class="active" data-bmw-page="filterAll" data-model-filter="all">ALL ICONS</button><button data-bmw-page="filterClassic" data-model-filter="classic">CLASSICS</button><button data-bmw-page="filterLuxury" data-model-filter="luxury">LUXURY</button><button data-bmw-page="filterM" data-model-filter="m">BMW M</button><button data-bmw-page="filterAlpina" data-model-filter="alpina">ALPINA</button><button data-bmw-page="filterSuv" data-model-filter="suv">X / SUV</button><button data-bmw-page="filterElectric" data-model-filter="electric">ELECTRIC</button>
+</div>
+<div class="bmw-car-grid" id="bmwCarGrid">
+<article class="bmw-car-card" data-model-category="classic"><div class="bmw-car-photo"><img alt="BMW 3/15 PS, the first BMW production car" loading="lazy" src="https://d62-a.sdn.cz/d_62/c_img_E_F/Eq1D/bmw-werk-welt-muzeum-mnichov-motorsport-classic-veteran-historik-moderna.jpeg?fl=cro%2C0%2C0%2C1920%2C1440%7Cres%2C1200%2C%2C1%7Cjpg%2C80%2C%2C1"/><span>01 / ORIGINS</span></div><div class="bmw-car-info"><div class="bmw-car-year">1929—1932</div><h3>3/15 PS DA 2</h3><p data-bmw-page="car315">The first production automobile to wear the BMW emblem, developed from the Dixi small car.</p><a href="https://www.bmwgroup-classic.com/en/models/bmw-classics/product-description-page.ad-62-1.bmw-3-15-ps-da-2-model.html" rel="noopener" target="_blank">BMW ARCHIVE ↗</a></div></article>
+<article class="bmw-car-card" data-model-category="classic"><div class="bmw-car-photo"><img alt="BMW 328 Roadster from the 1930s" loading="lazy" src="https://www.bmwgroup-classic.com/content/dam/bmw/marketBMWCLASSIC/bmw_classic/market/de_de/modelle/automobile/bmw-328-roadster/bmw-328-roadster.jpg"/><span>02 / SPORTING ROOTS</span></div><div class="bmw-car-info"><div class="bmw-car-year">1936—1940</div><h3>328 Roadster</h3><p data-bmw-page="car328">A light, elegant sports car whose racing success made it one of BMW’s pre-war icons.</p><a href="https://www.bmwgroup-classic.com/en/models/bmw-classics/product-description-page.ad-2768-1.bmw-328-roadster.html" rel="noopener" target="_blank">BMW ARCHIVE ↗</a></div></article>
+<article class="bmw-car-card" data-model-category="classic"><div class="bmw-car-photo"><img alt="1955 BMW 507 Roadster" loading="lazy" src="https://www.carandclassic.co.uk/magazine/app/uploads/2019/11/BMW-507-1955-1280-03.jpg"/><span>03 / DESIGN ICON</span></div><div class="bmw-car-info"><div class="bmw-car-year">1955—1959</div><h3>507 Roadster</h3><p data-bmw-page="car507">A rare V8 roadster remembered for its sculpted proportions and lasting design influence.</p><a href="https://www.bmwgroup-classic.com/en/models.html" rel="noopener" target="_blank">BMW CLASSIC CATALOGUE ↗</a></div></article>
+<article class="bmw-car-card" data-model-category="classic"><div class="bmw-car-photo"><img alt="1955 BMW Isetta displayed in a museum" loading="lazy" src="https://p2.trrsf.com/image/fget/cf/1200/900/middle/images.terra.com/2023/11/11/1133132672-3rdbmw.jpg"/><span>04 / PEOPLE’S CAR</span></div><div class="bmw-car-info"><div class="bmw-car-year">1955—1962</div><h3>Isetta</h3><p data-bmw-page="carIsetta">The compact bubble car became a vital part of BMW’s post-war recovery and a familiar city icon.</p><a href="https://www.bmwgroup-classic.com/en/models/bmw-classics/product-description-page.ad-1181-1.bmw-isetta-model-series.html" rel="noopener" target="_blank">BMW ARCHIVE ↗</a></div></article>
+<article class="bmw-car-card" data-model-category="classic"><div class="bmw-car-photo"><img alt="BMW 3 Series generations displayed in the BMW Museum" loading="lazy" src="https://www.muenchen.travel/var/ger_muc/storage/images/_aliases/stage_large/6/3/6/0/4440636-1-ger-DE/e88a67a9a19d-muenchen-bmw-museum_dsf7038-foto-frank-stolle.jpg"/><span>05 / THE SPORT SEDAN</span></div><div class="bmw-car-info"><div class="bmw-car-year">1968—1975</div><h3>2002</h3><p data-bmw-page="car2002">A compact two-door that helped define the sporting character of the modern BMW saloon.</p><a href="https://www.bmwgroup-classic.com/en/models/bmw-classics.html" rel="noopener" target="_blank">BMW CLASSIC CATALOGUE ↗</a></div></article>
+<article class="bmw-car-card" data-model-category="m"><div class="bmw-car-photo"><img alt="BMW M3 E30 classic sports sedan" loading="lazy" src="https://www.classicdriver.com/sites/default/files/users/211714/cars_images/211714-993866-car-20231221_152821-bmw_m3_vit_nfo614_edit_1.jpg"/><span>06 / FIRST M3</span></div><div class="bmw-car-info"><div class="bmw-car-year">1986—1991</div><h3>M3 · E30</h3><p data-bmw-page="carE30">The first M3 began a motorsport-bred line that became one of BMW’s most recognisable performance names.</p><a href="https://www.bmwgroup-classic.com/en/models/bmw-classics/product-description-page.ad-1558-1.bmw-m3-e30.html" rel="noopener" target="_blank">BMW ARCHIVE ↗</a></div></article>
+<article class="bmw-car-card" data-model-category="luxury"><div class="bmw-car-photo"><img alt="BMW 750i E38 luxury sedan" loading="lazy" src="https://m4kgarage.pl/wp-content/uploads/2023/01/3a843ff3db1df2d3-scaled.jpg"/><span>07 / V12 FLAGSHIP</span></div><div class="bmw-car-info"><div class="bmw-car-year">1994—2001</div><h3>750i · E38</h3><p data-bmw-page="carE38">The third-generation 7 Series combined restrained design with a 5.4-litre V12 in the 750i.</p><a href="https://www.bmwgroup-classic.com/en/models/bmw-classics/product-description-page.ad-205-1.bmw-750i-e38.html" rel="noopener" target="_blank">BMW ARCHIVE ↗</a></div></article>
+<article class="bmw-car-card" data-model-category="luxury m"><div class="bmw-car-photo"><img alt="BMW M5 E39 performance sedan" loading="lazy" src="https://images.collectingcars.com/082794/E39-EXT42.jpg?auto=format%2Ccompress&amp;cs=srgb&amp;fit=clip&amp;q=85&amp;w=2000"/><span>08 / THE V8 M5</span></div><div class="bmw-car-info"><div class="bmw-car-year">1998—2003</div><h3>M5 · E39</h3><p data-bmw-page="carE39">A celebrated executive saloon with a naturally aspirated 5.0-litre V8 and 400 hp.</p><a href="https://www.bmwgroup-classic.com/en/models/bmw-classics/product-description-page.ad-1569-1.bmw-m5-e39.html" rel="noopener" target="_blank">BMW ARCHIVE ↗</a></div></article>
+<article class="bmw-car-card" data-model-category="alpina luxury"><div class="bmw-car-photo"><img alt="ALPINA B10 Bi-Turbo performance saloon" loading="lazy" src="https://s1.cdn.autoevolution.com/images/news/gallery/once-the-worlds-fastest-sedan-the-alpina-b10-bi-turbo-embarrassed-a-testarossa_9.jpg"/><span>09 / ALPINA HERITAGE</span></div><div class="bmw-car-info"><div class="bmw-car-year">LATE 1980s—1990s</div><h3>ALPINA B10 Bi-Turbo</h3><p data-bmw-page="carB10">A rare high-performance grand touring saloon, expressing ALPINA’s blend of speed and long-distance refinement.</p><a href="https://www.bmwgroup.com/en/news/general/2026/bmw-alpina.html" rel="noopener" target="_blank">BMW ALPINA HISTORY ↗</a></div></article>
+<article class="bmw-car-card" data-model-category="alpina luxury"><div class="bmw-car-photo"><img alt="ALPINA B12 5.7 based on the BMW E38 7 Series" loading="lazy" src="https://collectingcars.imgix.net/021259/MMP-70A1.jpg?auto=format%2Ccompress&amp;cs=srgb&amp;fit=clip&amp;q=85&amp;w=2000"/><span>10 / ALPINA V12</span></div><div class="bmw-car-info"><div class="bmw-car-year">1990s</div><h3>ALPINA B12 5.7</h3><p data-bmw-page="carB12">A hand-finished V12 flagship based on the E38 7 Series, combining high-speed performance with comfort.</p><a href="https://www.bmwgroup.com/en/news/general/2026/bmw-alpina.html" rel="noopener" target="_blank">BMW ALPINA HISTORY ↗</a></div></article>
+<article class="bmw-car-card" data-model-category="suv"><div class="bmw-car-photo"><img alt="BMW X5, X6, X7 and iX together" loading="lazy" src="https://mediapool.bmwgroup.com/cache/P9/202105/P90421928/P90421928-bmw-x5-bmw-x6-bmw-x7-bmw-ix-06-2021-2666px.jpg"/><span>11 / THE SUV ERA</span></div><div class="bmw-car-info"><div class="bmw-car-year">1999 →</div><h3>X5 · First SAV</h3><p data-bmw-page="carX5">The first X5 created a new chapter for BMW by combining road-focused dynamics with an SUV body.</p><a href="https://www.bmwgroup-classic.com/en/models/bmw-classics.html" rel="noopener" target="_blank">BMW MODEL ARCHIVE ↗</a></div></article>
+<article class="bmw-car-card" data-model-category="suv luxury"><div class="bmw-car-photo"><img alt="2025 BMW X7 luxury SUV" loading="lazy" src="https://i.gaw.to/vehicles/photos/40/37/403759-2025-bmw-x7.jpg"/><span>12 / MODERN FLAGSHIP SUV</span></div><div class="bmw-car-info"><div class="bmw-car-year">2019 →</div><h3>X7</h3><p data-bmw-page="carX7">BMW’s full-size luxury SAV, introduced as the largest model in the X family.</p><a href="https://www.press.bmwgroup.com/global/article/detail/T0285836EN/the-first-ever-bmw-x7" rel="noopener" target="_blank">BMW PRESS ARCHIVE ↗</a></div></article>
+<article class="bmw-car-card" data-model-category="electric"><div class="bmw-car-photo"><img alt="BMW i8 plug-in hybrid sports car" loading="lazy" src="https://wallpaperaccess.com/full/830957.jpg"/><span>13 / ELECTRIFIED DESIGN</span></div><div class="bmw-car-info"><div class="bmw-car-year">2014—2020</div><h3>i8</h3><p data-bmw-page="carI8">A plug-in hybrid sports car that brought lightweight construction and electrified performance into the spotlight.</p><a href="https://www.bmwgroup-classic.com/en/models.html" rel="noopener" target="_blank">BMW MODEL ARCHIVE ↗</a></div></article>
+<article class="bmw-car-card" data-model-category="electric"><div class="bmw-car-photo"><img alt="BMW iX3 Neue Klasse electric SUV" loading="lazy" src="https://images.ctfassets.net/8nclzaiq1nmu/4395hxnSBSpxhv8sBI4WZH/2b1f207ab596149156d6e258c11e2383/BMW_iX3_50_xDrive_7.jpeg?fm=webp&amp;q=60&amp;w=2048"/><span>14 / NEUE KLASSE</span></div><div class="bmw-car-info"><div class="bmw-car-year">2025 →</div><h3>iX3 · Neue Klasse</h3><p data-bmw-page="carIX3">The first production Neue Klasse model began a new chapter in BMW electric design and technology.</p><a href="https://www.bmwgroup.com/en/news/general/2026/neue-klasse-3series.html" rel="noopener" target="_blank">BMW GROUP / NEUE KLASSE ↗</a></div></article>
+<article class="bmw-car-card" data-model-category="electric"><div class="bmw-car-photo"><img alt="2026 BMW i3 Neue Klasse electric saloon" loading="lazy" src="https://www.bmwgroup.com/content/dam/grpw/websites/bmwgroup_com/news/general/2026/neue-klasse-3series/bmw-i3-neue-klasse.jpg"/><span>15 / THE NEXT 3</span></div><div class="bmw-car-info"><div class="bmw-car-year">2026 →</div><h3>i3 · Neue Klasse</h3><p data-bmw-page="carI3">The all-electric eighth-generation 3 Series brings Neue Klasse technology into BMW’s core model range.</p><a href="https://www.bmwgroup.com/en/news/general/2026/neue-klasse-3series.html" rel="noopener" target="_blank">BMW GROUP STORY ↗</a></div></article>
+</div>
+<div class="bmw-no-results" data-bmw-page="noModels" hidden="" id="bmwNoResults">No models match this filter.</div>
+</div>
+</section>
+<section class="bmw-alpina-section section dark">
+<div class="wrap bmw-alpina-layout">
+<div class="bmw-alpina-mark reveal"><div class="bmw-alpina-small">THE EXCLUSIVE AUTOMOBILE MARQUE</div><div class="bmw-alpina-word">ALPINA</div><div class="bmw-alpina-line"></div><div class="bmw-alpina-tag">SPEED · COMFORT · CRAFT</div></div>
+<div class="bmw-alpina-copy reveal"><div class="eyebrow light" data-bmw-page="alpinaKicker">A DISTINCTIVE CHAPTER</div><h2 data-bmw-page="alpinaTitle">Refinement<br/><em>with its own character.</em></h2><p data-bmw-page="alpinaText">For decades, ALPINA developed distinctive BMW-based automobiles known for combining high performance with exceptional long-distance comfort. In 2026, BMW ALPINA entered a new chapter as an exclusive marque within the BMW Group.</p><div class="bmw-alpina-models"><span>B10 BI-TURBO</span><span>B12 5.7</span><span>B7</span><span>XB7</span></div><p class="bmw-alpina-update" data-bmw-page="alpinaUpdate">The next BMW ALPINA B7 and XB7 models have been announced for 2027; they are future models, not 2026 production cars.</p><a class="bmw-alpina-link" data-bmw-page="alpinaLink" href="https://www.bmwgroup.com/en/news/general/2026/bmw-alpina.html" rel="noopener" target="_blank">READ THE BMW ALPINA STORY ↗</a>
+</div>
+</div>
+</section>
+<section class="bmw-end section paper">
+<div class="wrap bmw-end-wrap"><div class="eyebrow" data-bmw-page="endKicker">THE COLLECTION CONTINUES</div><h2 data-bmw-page="endTitle">From the first<br/><em>to the next.</em></h2><p data-bmw-page="endText">Explore the BMW Group’s official historic model archive for more generations, specifications and individual model records.</p><a class="bmw-end-link" data-bmw-page="archiveAll" href="https://www.bmwgroup-classic.com/en/models.html" rel="noopener" target="_blank">OPEN THE BMW CLASSIC ARCHIVE ↗</a></div>
+</section>
+</main>
+<footer class="footer"><a class="brand" href="index.html"><span class="brand-mark">RA</span><span class="brand-type"><small>THE</small> RAILWAY AGE</span></a><div class="footer-nav"><a href="index.html">Home</a><a href="timeline.html">Chronology</a><a href="anatomy.html">Anatomy</a><a href="engineering.html">Engineering</a><a href="evolution.html">Evolution</a><a href="aviation.html">Aviation</a><a href="collection.html">Collection</a><a href="bmw.html">BMW Museum</a></div><p>THE RAILWAY AGE · A MUSEUM OF MOTION</p><p>RAILWAYS · ENGINEERING · FLIGHT</p><p class="credits">Selected heritage images: Wikimedia Commons contributors. Image credits and reuse terms are listed on the Collection page.</p></footer><script src="assets/app.js?v=20261128-i"></script><script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+(()=>{
+ const canvas=document.getElementById('bmw3dCanvas');
+ const stage=document.getElementById('bmw3dStage');
+ const fallback=document.getElementById('bmw3dFallback');
+ const status=document.getElementById('bmwBuildStatus');
+ const buildButton=document.getElementById('bmwBuildBtn');
+ const autoButton=document.getElementById('bmwAutoBtn');
+ const resetButton=document.getElementById('bmwResetBtn');
+ if(!canvas||!stage)return;
+ try{
+  const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+  renderer.outputColorSpace=THREE.SRGBColorSpace;
+  renderer.toneMapping=THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure=1.12;
+  const scene=new THREE.Scene();
+  const camera=new THREE.PerspectiveCamera(37,1,.1,120);
+  const target=new THREE.Vector3(0,4.3,0);
+  let cameraDistance=25,dragging=false,lastX=0,lastY=0,autoRotate=true,buildStart=performance.now(),building=true;
+  const root=new THREE.Group();scene.add(root);
+  scene.add(new THREE.HemisphereLight(0xe7dcc4,0x172b32,2.2));
+  const keyLight=new THREE.DirectionalLight(0xffe5bd,3.2);keyLight.position.set(13,20,14);scene.add(keyLight);
+  const rimLight=new THREE.DirectionalLight(0x7db2bc,1.6);rimLight.position.set(-13,12,-8);scene.add(rimLight);
+  const floor=new THREE.Mesh(new THREE.CircleGeometry(13,80),new THREE.MeshStandardMaterial({color:0x0a2028,roughness:.88,metalness:.16}));floor.rotation.x=-Math.PI/2;floor.position.y=-.18;scene.add(floor);
+  const grid=new THREE.GridHelper(26,26,0x9a8661,0x45616a);grid.position.y=-.16;grid.material.transparent=true;grid.material.opacity=.18;scene.add(grid);
+  const goldMat=new THREE.MeshStandardMaterial({color:0xc6a16a,metalness:.56,roughness:.32});
+  const stoneMat=new THREE.MeshStandardMaterial({color:0x9c927f,metalness:.18,roughness:.72});
+  const paleMat=new THREE.MeshStandardMaterial({color:0xe4d6b8,metalness:.25,roughness:.48});
+  const glassMat=new THREE.MeshPhysicalMaterial({color:0x75a5ad,metalness:.12,roughness:.2,transparent:true,opacity:.18,side:THREE.DoubleSide,depthWrite:false});
+  const baseGroup=new THREE.Group();root.add(baseGroup);
+  const base=new THREE.Mesh(new THREE.CylinderGeometry(9.5,9.8,.36,96),stoneMat);base.position.y=.18;baseGroup.add(base);
+  const baseRim=new THREE.Mesh(new THREE.TorusGeometry(9.5,.1,10,96),goldMat);baseRim.rotation.x=Math.PI/2;baseRim.position.y=.38;baseGroup.add(baseRim);
+  const coreGroup=new THREE.Group();root.add(coreGroup);
+  const coreGeo=new THREE.CylinderGeometry(1.9,2.2,9.4,48,1);coreGeo.translate(0,4.85,0);
+  const core=new THREE.Mesh(coreGeo,new THREE.MeshStandardMaterial({color:0x30474d,metalness:.5,roughness:.38}));coreGroup.add(core);
+  const coreLine=new THREE.Mesh(new THREE.CylinderGeometry(2.22,2.22,9.6,48,1,true),new THREE.MeshStandardMaterial({color:0xe4d6b8,metalness:.35,roughness:.46,wireframe:true,transparent:true,opacity:.22}));coreLine.position.y=4.8;coreGroup.add(coreLine);
+  const deckGroups=[];
+  for(let i=0;i<5;i++){
+   const level=new THREE.Group();level.position.y=.75+i*2.05;root.add(level);deckGroups.push(level);
+   const deck=new THREE.Mesh(new THREE.RingGeometry(5.55,8.55,96),i%2?paleMat:stoneMat);deck.rotation.x=-Math.PI/2;level.add(deck);
+   const outer=new THREE.Mesh(new THREE.TorusGeometry(8.52,.075,10,96),goldMat);outer.rotation.x=Math.PI/2;level.add(outer);
+   const inner=new THREE.Mesh(new THREE.TorusGeometry(5.55,.055,8,96),paleMat);inner.rotation.x=Math.PI/2;level.add(inner);
+   for(let n=0;n<20;n++){
+    const a=n/20*Math.PI*2,r=8.25;
+    const pillar=new THREE.Mesh(new THREE.CylinderGeometry(.055,.07,1.15,8),paleMat);
+    pillar.position.set(Math.cos(a)*r,.55,Math.sin(a)*r);level.add(pillar);
+   }
+   const displayRing=new THREE.Mesh(new THREE.TorusGeometry(3.6,.035,7,80),new THREE.MeshStandardMaterial({color:0x9cb2ad,transparent:true,opacity:.55}));displayRing.rotation.x=Math.PI/2;displayRing.position.y=.12;level.add(displayRing);
+  }
+  const facadeGroup=new THREE.Group();root.add(facadeGroup);
+  const shellGeo=new THREE.CylinderGeometry(8.85,8.95,9.85,96,1,true);shellGeo.translate(0,4.95,0);
+  const shell=new THREE.Mesh(shellGeo,glassMat);facadeGroup.add(shell);
+  for(let i=0;i<48;i++){
+   const a=i/48*Math.PI*2,r=8.87;
+   const mullion=new THREE.Mesh(new THREE.BoxGeometry(.07,9.8,.09),new THREE.MeshStandardMaterial({color:0xb9c5bb,metalness:.35,roughness:.38}));
+   mullion.position.set(Math.sin(a)*r,4.95,Math.cos(a)*r);mullion.rotation.y=a;facadeGroup.add(mullion);
+  }
+  const levelBands=new THREE.Group();root.add(levelBands);
+  for(let i=0;i<5;i++){
+   const y=.75+i*2.05;
+   const band=new THREE.Mesh(new THREE.TorusGeometry(8.9,.045,8,96),goldMat);band.rotation.x=Math.PI/2;band.position.y=y;levelBands.add(band);
+  }
+  const roofGroup=new THREE.Group();root.add(roofGroup);
+  const roof=new THREE.Mesh(new THREE.CylinderGeometry(8.95,8.45,.24,96),paleMat);roof.position.y=9.95;roofGroup.add(roof);
+  const crown=new THREE.Mesh(new THREE.TorusGeometry(6.0,.08,10,96),goldMat);crown.rotation.x=Math.PI/2;crown.position.y=10.1;roofGroup.add(crown);
+  // Continuous spiral ramp as a real ribbon surface, revealed progressively during construction.
+  const steps=500,innerR=5.9,outerR=8.35,turns=3.15,topY=9.55,positions=[],indices=[];
+  for(let i=0;i<=steps;i++){
+   const t=i/steps,a=t*turns*Math.PI*2,y=.55+t*topY;
+   positions.push(Math.cos(a)*innerR,y,Math.sin(a)*innerR,Math.cos(a)*outerR,y,Math.sin(a)*outerR);
+   if(i<steps){const k=i*2;indices.push(k,k+1,k+2,k+1,k+3,k+2);}
+  }
+  const rampGeometry=new THREE.BufferGeometry();rampGeometry.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));rampGeometry.setIndex(indices);rampGeometry.computeVertexNormals();rampGeometry.setDrawRange(0,0);
+  const rampMaterial=new THREE.MeshStandardMaterial({color:0xc6a16a,metalness:.34,roughness:.42,side:THREE.DoubleSide});
+  const ramp=new THREE.Mesh(rampGeometry,rampMaterial);root.add(ramp);
+  const railCurve=[];
+  for(let i=0;i<=steps;i++){const t=i/steps,a=t*turns*Math.PI*2;railCurve.push(new THREE.Vector3(Math.cos(a)*(outerR+.08),.55+t*topY+.12,Math.sin(a)*(outerR+.08)));}
+  const railPath=new THREE.CatmullRomCurve3(railCurve);
+  const railGeometry=new THREE.TubeGeometry(railPath,steps,.055,7,false);const rail=new THREE.Mesh(railGeometry,goldMat);root.add(rail);rail.visible=false;
+  const innerRailCurve=[];
+  for(let i=0;i<=steps;i++){const t=i/steps,a=t*turns*Math.PI*2;innerRailCurve.push(new THREE.Vector3(Math.cos(a)*(innerR-.06),.55+t*topY+.08,Math.sin(a)*(innerR-.06)));}
+  const innerRail=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(innerRailCurve),steps,.038,6,false),paleMat);root.add(innerRail);innerRail.visible=false;
+  const parts=[
+   {group:coreGroup,start:450,duration:950},
+   {group:deckGroups[0],start:850,duration:550},{group:deckGroups[1],start:1200,duration:550},{group:deckGroups[2],start:1550,duration:550},{group:deckGroups[3],start:1900,duration:550},{group:deckGroups[4],start:2250,duration:550},
+   {group:facadeGroup,start:2850,duration:1250},{group:levelBands,start:3200,duration:800},{group:roofGroup,start:3900,duration:850}
+  ];
+  const ease=t=>1-Math.pow(1-Math.max(0,Math.min(1,t)),3);
+  function setBuild(p){
+   const ms=p*4900;
+   parts.forEach(item=>{const v=ease((ms-item.start)/item.duration);item.group.scale.setScalar(Math.max(.001,v));});
+   const rampStart=2350,rampDuration=2400,rampP=ease((ms-rampStart)/rampDuration);rampGeometry.setDrawRange(0,Math.floor(indices.length*rampP));
+   rail.visible=rampP>.99;innerRail.visible=rampP>.99;
+   if(status){const labels=['FOUNDATION','CENTRAL CORE','EXHIBITION LEVELS','GLASS ENVELOPE','SPIRAL ROUTE','ROOF COMPLETE'];const idx=p>.96?5:p>.62?4:p>.48?3:p>.2?2:p>.09?1:0;status.textContent=labels[idx]+' · '+Math.round(p*100)+'%';}
+  }
+  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function replayBuild(){building=true;buildStart=performance.now();if(reduced){building=false;setBuild(1);}else setBuild(0);}
+  function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
+  const resizeObserver=new ResizeObserver(resize);resizeObserver.observe(stage);resize();
+  let yaw=.55,pitch=.24;
+  function updateCamera(){camera.position.set(target.x+Math.sin(yaw)*cameraDistance,target.y+Math.sin(pitch)*cameraDistance*.72,target.z+Math.cos(yaw)*cameraDistance);camera.lookAt(target);}
+  updateCamera();
+  canvas.addEventListener('pointerdown',e=>{dragging=true;lastX=e.clientX;lastY=e.clientY;canvas.setPointerCapture(e.pointerId);});
+  canvas.addEventListener('pointermove',e=>{if(!dragging)return;const dx=e.clientX-lastX,dy=e.clientY-lastY;lastX=e.clientX;lastY=e.clientY;yaw+=dx*.008;pitch=Math.max(-.18,Math.min(.72,pitch+dy*.004));updateCamera();});
+  canvas.addEventListener('pointerup',()=>dragging=false);canvas.addEventListener('pointercancel',()=>dragging=false);
+  canvas.addEventListener('wheel',e=>{e.preventDefault();cameraDistance=Math.max(14,Math.min(36,cameraDistance+e.deltaY*.018));updateCamera();},{passive:false});
+  buildButton?.addEventListener('click',replayBuild);
+  autoButton?.addEventListener('click',()=>{autoRotate=!autoRotate;const label=autoRotate?'PAUSE ROTATION':'RESUME ROTATION';const lang=document.documentElement.lang;const text=lang==='ru'?(autoRotate?'ОСТАНОВИТЬ ВРАЩЕНИЕ':'ВОЗОБНОВИТЬ ВРАЩЕНИЕ'):lang==='uz'?(autoRotate?'AYLANISHNI TO‘XTATISH':'AYLANISHNI DAVOM ETTIRISH'):label;autoButton.querySelector('span').textContent=text;autoButton.querySelector('b').textContent=autoRotate?'Ⅱ':'▶';});
+  resetButton?.addEventListener('click',()=>{yaw=.55;pitch=.24;cameraDistance=25;updateCamera();});
+  if(reduced){building=false;setBuild(1);}else setBuild(0);
+  function frame(now){requestAnimationFrame(frame);if(building){const p=Math.min(1,(now-buildStart)/4900);setBuild(p);if(p>=1)building=false;}if(autoRotate&&!dragging){yaw+=.0017;updateCamera();}renderer.render(scene,camera);}
+  requestAnimationFrame(frame);
+ }catch(error){canvas.hidden=true;fallback.hidden=false;if(status)status.textContent='STATIC PREVIEW · 3D UNAVAILABLE';console.warn('BMW 3D viewer unavailable:',error);}
+})();
+</script><script>
+(()=>{
+ const pageCopy={
+ en:{heroKicker:'A SEPARATE COLLECTION · 1929—TODAY',heroEyebrow:'THE AUTOMOBILE MUSEUM',heroTitle1:'The BMW',heroTitle2:'car story.',heroText:'From the first small BMW to the V12 flagships, M legends, ALPINA rarities and electric Neue Klasse. A curated journey through the cars that made the marque.',exploreCars:'EXPLORE THE COLLECTION',seeBuilding:'SEE THE MUSEUM MODEL',buildingKicker:'ARCHITECTURE IN MOTION',buildingTitle:'Watch the museum<br><em>take shape.</em>',buildingIntro:'A rotunda-inspired exhibition concept, assembled level by level. Drag the model to rotate it, use the wheel to zoom, or replay the construction sequence.',fallbackText:'A static architectural preview is shown because the 3D engine could not start.',buildReady:'MODEL READY · DRAG TO ROTATE',controlsTitle:'The building<br>in layers.',controlsText:'The concept is organised around a central rotunda, open exhibition decks and a continuous spiral route.',buildBtn:'PLAY BUILD ANIMATION',rotateBtn:'PAUSE ROTATION',resetBtn:'RESET 3D VIEW',legendBase:'01 · Foundation',legendFloors:'02 · Exhibition levels',legendShell:'03 · Glass envelope',legendRamp:'04 · Spiral route',modelDisclaimer:'The 3D scene is an original educational concept inspired by circular museum architecture. It is not an official BMW Museum building model or an architectural specification.',originsKicker:'THE BEGINNING · 1929',originsTitle:'It started<br><em>with a small car.</em>',originsIntro:'BMW’s car story begins with the 3/15 PS. The models that followed turned a modest start into a language of engineering, character and design.',originText:'The first automobile to carry the BMW emblem entered production in 1929. Based on the Dixi small car, it introduced BMW to a new world: the automobile.',archive315:'BMW GROUP CLASSIC MODEL RECORD ↗',modelsKicker:'THE CURATOR’S SELECTION',modelsTitle:'Icons across<br><em>the decades.</em>',modelsIntro:'A selection of landmark BMW automobiles — from the first production car to luxury flagships, M cars, ALPINA rarities and modern electric models.',filterAll:'ALL ICONS',filterClassic:'CLASSICS',filterLuxury:'LUXURY',filterM:'BMW M',filterAlpina:'ALPINA',filterSuv:'X / SUV',filterElectric:'ELECTRIC',car315:'The first production automobile to wear the BMW emblem, developed from the Dixi small car.',car328:'A light, elegant sports car whose racing success made it one of BMW’s pre-war icons.',car507:'A rare V8 roadster remembered for its sculpted proportions and lasting design influence.',carIsetta:'The compact bubble car became a vital part of BMW’s post-war recovery and a familiar city icon.',car2002:'A compact two-door that helped define the sporting character of the modern BMW saloon.',carE30:'The first M3 began a motorsport-bred line that became one of BMW’s most recognisable performance names.',carE38:'The third-generation 7 Series combined restrained design with a 5.4-litre V12 in the 750i.',carE39:'A celebrated executive saloon with a naturally aspirated 5.0-litre V8 and 400 hp.',carB10:'A rare high-performance grand touring saloon, expressing ALPINA’s blend of speed and long-distance refinement.',carB12:'A hand-finished V12 flagship based on the E38 7 Series, combining high-speed performance with comfort.',carX5:'The first X5 created a new chapter for BMW by combining road-focused dynamics with an SUV body.',carX7:'BMW’s full-size luxury SAV, introduced as the largest model in the X family.',carI8:'A plug-in hybrid sports car that brought lightweight construction and electrified performance into the spotlight.',carIX3:'The first production Neue Klasse model began a new chapter in BMW electric design and technology.',carI3:'The all-electric eighth-generation 3 Series brings Neue Klasse technology into BMW’s core model range.',noModels:'No models match this filter.',alpinaKicker:'A DISTINCTIVE CHAPTER',alpinaTitle:'Refinement<br><em>with its own character.</em>',alpinaText:'For decades, ALPINA developed distinctive BMW-based automobiles known for combining high performance with exceptional long-distance comfort. In 2026, BMW ALPINA entered a new chapter as an exclusive marque within the BMW Group.',alpinaUpdate:'The next BMW ALPINA B7 and XB7 models have been announced for 2027; they are future models, not 2026 production cars.',alpinaLink:'READ THE BMW ALPINA STORY ↗',endKicker:'THE COLLECTION CONTINUES',endTitle:'From the first<br><em>to the next.</em>',endText:'Explore the BMW Group’s official historic model archive for more generations, specifications and individual model records.',archiveAll:'OPEN THE BMW CLASSIC ARCHIVE ↗'},
+ ru:{heroKicker:'ОТДЕЛЬНАЯ КОЛЛЕКЦИЯ · 1929—СЕГОДНЯ',heroEyebrow:'МУЗЕЙ АВТОМОБИЛЕЙ',heroTitle1:'История',heroTitle2:'автомобилей BMW.',heroText:'От первого компактного BMW до флагманов V12, легенд M, редких ALPINA и электрической Neue Klasse. Кураторское путешествие по автомобилям, сформировавшим марку.',exploreCars:'ОТКРЫТЬ КОЛЛЕКЦИЮ',seeBuilding:'ПОСМОТРЕТЬ МОДЕЛЬ МУЗЕЯ',buildingKicker:'АРХИТЕКТУРА В ДВИЖЕНИИ',buildingTitle:'Посмотрите, как музей<br><em>собирается.</em>',buildingIntro:'Концепция выставочного пространства с ротондой, которая собирается уровень за уровнем. Перетаскивайте модель, чтобы вращать её, используйте колесо мыши для масштаба или перезапустите анимацию.',fallbackText:'Показана статичная архитектурная схема: 3D-движок не удалось запустить.',buildReady:'МОДЕЛЬ ГОТОВА · ПЕРЕТАСКИВАЙТЕ ДЛЯ ПОВОРОТА',controlsTitle:'Здание<br>по слоям.',controlsText:'В основе концепции — центральная ротонда, открытые выставочные уровни и непрерывный спиральный маршрут.',buildBtn:'ЗАПУСТИТЬ СБОРКУ',rotateBtn:'ПРИОСТАНОВИТЬ ВРАЩЕНИЕ',resetBtn:'СБРОСИТЬ 3D-ВИД',legendBase:'01 · Основание',legendFloors:'02 · Выставочные уровни',legendShell:'03 · Стеклянный фасад',legendRamp:'04 · Спиральный маршрут',modelDisclaimer:'3D-сцена — оригинальная образовательная концепция, вдохновлённая круговой архитектурой музеев. Это не официальная модель здания BMW Museum и не архитектурный чертёж.',originsKicker:'НАЧАЛО · 1929',originsTitle:'Всё началось<br><em>с маленького автомобиля.</em>',originsIntro:'Автомобильная история BMW начинается с модели 3/15 PS. Последующие автомобили превратили скромное начало в узнаваемый язык инженерии, характера и дизайна.',originText:'Первый серийный автомобиль с эмблемой BMW появился в 1929 году. Созданный на базе малолитражки Dixi, он открыл для BMW новый мир — автомобильное производство.',archive315:'ЗАПИСЬ BMW GROUP CLASSIC ↗',modelsKicker:'ВЫБОР КУРАТОРА',modelsTitle:'Иконы разных<br><em>десятилетий.</em>',modelsIntro:'Подборка знаковых автомобилей BMW — от первой серийной модели до роскошных флагманов, автомобилей M, редких ALPINA и современных электромобилей.',filterAll:'ВСЕ МОДЕЛИ',filterClassic:'КЛАССИКА',filterLuxury:'ЛЮКС',filterM:'BMW M',filterAlpina:'ALPINA',filterSuv:'X / SUV',filterElectric:'ЭЛЕКТРО',car315:'Первый серийный автомобиль с эмблемой BMW, созданный на основе малолитражки Dixi.',car328:'Лёгкий элегантный спорткар, гоночные успехи которого сделали его довоенной иконой BMW.',car507:'Редкий родстер с двигателем V8, запомнившийся скульптурными пропорциями и влиянием на дизайн.',carIsetta:'Компактный микрокар стал важной частью послевоенного восстановления BMW и городской иконой.',car2002:'Компактное двухдверное купе, помогшее сформировать спортивный характер современных седанов BMW.',carE30:'Первая M3 положила начало гоночной линии, ставшей одним из самых узнаваемых направлений BMW.',carE38:'Третье поколение 7 Series сочетало сдержанный дизайн и двигатель V12 объёмом 5,4 литра в версии 750i.',carE39:'Легендарный бизнес-седан с атмосферным V8 объёмом 5,0 литра и мощностью 400 л.с.',carB10:'Редкий спортивный седан для дальних поездок, воплотивший сочетание скорости и комфорта, характерное для ALPINA.',carB12:'Флагман с двигателем V12 на базе E38 7 Series, объединяющий высокую скорость и комфорт.',carX5:'Первый X5 открыл новую главу для BMW, объединив дорожную динамику с кузовом внедорожника.',carX7:'Полноразмерный роскошный SAV BMW, представленный как крупнейшая модель семейства X.',carI8:'Подключаемый гибридный спорткар, объединивший лёгкую конструкцию и электрическую тягу.',carIX3:'Первая серийная модель Neue Klasse открыла новую главу электрического дизайна и технологий BMW.',carI3:'Полностью электрическое восьмое поколение 3 Series переносит технологии Neue Klasse в основу линейки BMW.',noModels:'Для этого фильтра модели не найдены.',alpinaKicker:'ОСОБАЯ ГЛАВА',alpinaTitle:'Изысканность<br><em>со своим характером.</em>',alpinaText:'Десятилетиями ALPINA создавала особые автомобили на базе BMW, сочетая высокую производительность с исключительным комфортом в дальних поездках. В 2026 году BMW ALPINA вступила в новую главу как эксклюзивная марка BMW Group.',alpinaUpdate:'Новые модели BMW ALPINA B7 и XB7 анонсированы на 2027 год; это будущие модели, а не автомобили производства 2026 года.',alpinaLink:'ИСТОРИЯ BMW ALPINA ↗',endKicker:'ИСТОРИЯ ПРОДОЛЖАЕТСЯ',endTitle:'От первого<br><em>к следующему.</em>',endText:'В официальном историческом архиве BMW Group можно изучить поколения, характеристики и отдельные записи моделей.',archiveAll:'ОТКРЫТЬ АРХИВ BMW CLASSIC ↗'},
+ uz:{heroKicker:'ALOHIDA KOLLEKSIYA · 1929—BUGUN',heroEyebrow:'BMW AVTOMOBILLARI MUZEYI',heroTitle1:'BMW',heroTitle2:'avtomobillari tarixi.',heroText:'Ilk kichik BMWdan V12 flagmanlari, M afsonalari, noyob ALPINA va elektr Neue Klassegacha. BMW tarixini shakllantirgan avtomobillar bo‘ylab sayohat.',exploreCars:'KOLLEKSIYANI KO‘RISH',seeBuilding:'MUZEY MODELINI KO‘RISH',buildingKicker:'HARAKATDAGI ME’MORCHILIK',buildingTitle:'Muzey qanday<br><em>qurilishini ko‘ring.</em>',buildingIntro:'Rotunda shaklidagi ko‘rgazma konsepsiyasi qavatma-qavat yig‘iladi. Modelni aylantirish uchun sudrang, kattalashtirish uchun sichqoncha g‘ildiragidan foydalaning yoki qurilish animatsiyasini qayta ishga tushiring.',fallbackText:'3D dvigatel ishga tushmagani sababli statik me’moriy ko‘rinish ko‘rsatilmoqda.',buildReady:'MODEL TAYYOR · AYLANTIRISH UCHUN SUDRANG',controlsTitle:'Bino<br>qatlamlari.',controlsText:'Konsepsiya markaziy rotunda, ochiq ko‘rgazma qavatlari va uzluksiz spiral yo‘lakdan tashkil topgan.',buildBtn:'QURILISH ANIMATSIYASINI BOSHLASH',rotateBtn:'AYLANISHNI TO‘XTATISH',resetBtn:'3D KO‘RINISHNI TIKLASH',legendBase:'01 · Poydevor',legendFloors:'02 · Ko‘rgazma qavatlari',legendShell:'03 · Shisha qobiq',legendRamp:'04 · Spiral yo‘lak',modelDisclaimer:'3D sahna aylana muzey me’morchiligidan ilhomlangan original ta’limiy konsepsiyadir. Bu BMW Museum binosining rasmiy modeli yoki qurilish chizmasi emas.',originsKicker:'BOSHLANISHI · 1929',originsTitle:'Hammasi<br><em>kichik avtomobildan boshlangan.</em>',originsIntro:'BMW avtomobillari tarixi 3/15 PS modelidan boshlanadi. Keyingi modellar oddiy boshlanishni muhandislik, xarakter va dizayn tiliga aylantirdi.',originText:'BMW emblemasini taqqan birinchi seriyali avtomobil 1929-yilda ishlab chiqarila boshlandi. Dixi kichik avtomobili asosida yaratilgan ushbu model BMWni avtomobil olamiga olib kirdi.',archive315:'BMW GROUP CLASSIC MODEL YOZUVI ↗',modelsKicker:'KURATOR TANLOVI',modelsTitle:'O‘n yilliklar<br><em>afsonalari.</em>',modelsIntro:'BMWning muhim avtomobillari tanlovi — ilk seriyali modeldan hashamatli flagmanlar, M avtomobillari, noyob ALPINA va zamonaviy elektromobillargacha.',filterAll:'BARCHASI',filterClassic:'KLASSIKA',filterLuxury:'HAShamat',filterM:'BMW M',filterAlpina:'ALPINA',filterSuv:'X / SUV',filterElectric:'ELEKTR',car315:'Dixi kichik avtomobili asosida yaratilgan, BMW emblemasini taqqan ilk seriyali avtomobil.',car328:'Yengil va nafis sport avtomobili; poygadagi yutuqlari uni BMWning urushdan oldingi afsonasiga aylantirdi.',car507:'V8 dvigatelli noyob rodster; o‘ziga xos proporsiyasi va dizaynga ta’siri bilan yodda qolgan.',carIsetta:'Ixcham mikroavtomobil urushdan keyingi BMW tiklanishida muhim rol o‘ynab, shahar ramziga aylandi.',car2002:'Zamonaviy BMW sedanlarining sport xarakterini shakllantirishga yordam bergan ixcham ikki eshikli model.',carE30:'Birinchi M3 BMWning eng taniqli sport yo‘nalishlaridan biriga asos soldi.',carE38:'7 Seriesning uchinchi avlodi vazmin dizaynni 750i modelidagi 5,4 litrli V12 dvigateli bilan birlashtirdi.',carE39:'5,0 litrli atmosferali V8 va 400 ot kuchiga ega mashhur biznes-sedan.',carB10:'Yuqori tezlik va uzoq masofadagi qulaylikni birlashtirgan noyob sport sedan.',carB12:'E38 7 Series asosida yaratilgan, yuqori tezlik va qulaylikni birlashtirgan V12 flagman.',carX5:'Birinchi X5 yo‘l dinamikasini SUV kuzovi bilan birlashtirib, BMW uchun yangi davrni boshladi.',carX7:'BMW X oilasining eng katta modeli sifatida taqdim etilgan to‘liq o‘lchamli hashamatli SAV.',carI8:'Yengil konstruksiya va elektr yuritmani birlashtirgan plug-in gibrid sport avtomobili.',carIX3:'Birinchi seriyali Neue Klasse modeli BMW elektr dizayni va texnologiyalarida yangi bosqichni boshladi.',carI3:'To‘liq elektr sakkizinchi avlod 3 Series Neue Klasse texnologiyasini BMWning asosiy qatoriga olib kirdi.',noModels:'Bu filtrga mos model topilmadi.',alpinaKicker:'O‘ZIGA XOS BOB',alpinaTitle:'Nafislik<br><em>va o‘ziga xos xarakter.</em>',alpinaText:'ALPINA o‘n yillar davomida BMW asosidagi avtomobillarda yuqori unumdorlik va uzoq masofadagi qulaylikni uyg‘unlashtirdi. 2026-yilda BMW ALPINA BMW Group tarkibidagi eksklyuziv marka sifatida yangi bosqichga o‘tdi.',alpinaUpdate:'Yangi BMW ALPINA B7 va XB7 modellari 2027-yil uchun e’lon qilingan; ular 2026-yilda ishlab chiqarilayotgan avtomobillar emas.',alpinaLink:'BMW ALPINA TARIXI ↗',endKicker:'KOLLEKSIYA DAVOM ETADI',endTitle:'Birinchisidan<br><em>keyingisigacha.</em>',endText:'BMW Group rasmiy tarixiy arxivida avlodlar, texnik ko‘rsatkichlar va alohida modellar yozuvlarini ko‘rishingiz mumkin.',archiveAll:'BMW CLASSIC ARXIVINI OCHISH ↗'}
+ };
+ const apply=()=>{const lang=document.documentElement.lang||'en';const dict=pageCopy[lang]||pageCopy.en;document.querySelectorAll('[data-bmw-page]').forEach(el=>{const k=el.dataset.bmwPage;if(dict[k]!==undefined)el.innerHTML=dict[k];});};
+ const selector=document.querySelector('#languageSelect');if(selector)selector.addEventListener('change',()=>setTimeout(apply,0));apply();
+ const filters=document.querySelector('#bmwModelFilters');const cards=[...document.querySelectorAll('.bmw-car-card')];
+ filters?.querySelectorAll('button').forEach(btn=>btn.addEventListener('click',()=>{filters.querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===btn));const category=btn.dataset.modelFilter;let count=0;cards.forEach(card=>{const cats=(card.dataset.modelCategory||'').split(/\s+/);const show=category==='all'||cats.includes(category);card.hidden=!show;if(show)count++;});const empty=document.querySelector('#bmwNoResults');if(empty)empty.hidden=count>0;}));
+})();
+</script></div><script>
+(()=>{document.querySelectorAll('.bmw-car-photo img,.bmw-hero-visual img,.bmw-origin-feature img').forEach(img=>{const fallback=()=>{const box=img.parentElement;if(!box||box.dataset.bmwFallback==='yes')return;box.dataset.bmwFallback='yes';const label=document.createElement('span');label.className='bmw-photo-fallback';label.textContent=img.alt||'BMW archive photograph';box.replaceChildren(label);};img.addEventListener('error',fallback,{once:true});if(img.complete&&img.naturalWidth===0)fallback();});})();
+</script></body></html>
