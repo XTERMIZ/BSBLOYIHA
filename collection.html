@@ -77,9 +77,57 @@
 @media(max-width:900px){.museum-hero-grid{grid-template-columns:1fr}.museum-hero-aside{min-height:320px;padding:18px 0}.museum-section-head{grid-template-columns:1fr;gap:18px}.museum-architecture-grid{grid-template-columns:1fr}.museum-object-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.museum-credits{grid-template-columns:1fr 2fr}.museum-credits>a{grid-column:2}}
 @media(max-width:620px){.museum-hero{padding-top:46px}.museum-hero-top{display:block}.museum-hero-note{margin-top:19px;max-width:340px}.museum-building-card{padding:15px 12px;min-height:330px}.museum-card-topline,.museum-building-caption{font-size:7px}.museum-building-svg{min-height:230px}.museum-hero-foot{font-size:7px}.museum-architecture,.museum-route,.museum-collection{padding-top:65px;padding-bottom:65px}.museum-cutaway{min-height:300px;padding:16px 12px}.museum-cutaway svg{min-height:220px}.museum-cutaway-head,.museum-drawing-note{font-size:7px}.museum-route-layout{grid-template-columns:1fr;gap:20px}.museum-floor{padding:14px 5px}.museum-floor-detail{min-height:320px;padding:22px 20px}.museum-floor-tags{gap:10px;font-size:8px}.museum-route-bottom{font-size:7px}.museum-object-grid{grid-template-columns:1fr 1fr;gap:10px}.museum-object-image{height:155px}.museum-object-copy{padding:13px}.museum-object-copy h3{font-size:20px}.museum-credits{grid-template-columns:1fr;gap:9px}.museum-credits>a{grid-column:auto}.museum-hero-aside{min-height:315px}}
 @media(prefers-reduced-motion:reduce){.museum-object-image img{transition:none}}
+</style><style>
+/* A separate, dedicated BMW Museum feature. Shared Railway Age styles are untouched. */
+.bmw-dedicated{background:#e8dfcf;color:#16282b;border-top:1px solid #c8b99d;border-bottom:1px solid #c8b99d;padding-top:88px;padding-bottom:94px}
+.bmw-dedicated em{font-style:normal;color:#967047}
+.bmw-title-row{display:grid;grid-template-columns:1.1fr .9fr;gap:42px;align-items:end;margin-bottom:40px}
+.bmw-title-row h2{font:clamp(42px,5.8vw,72px)/.98 var(--serif);font-weight:400;letter-spacing:-.055em;margin:14px 0 0}
+.bmw-title-row h2 em{color:#8e4939}
+.bmw-title-row>p{font:17px/1.68 var(--serif);color:#766e60;max-width:480px;margin:0 0 4px}
+.bmw-feature-grid{display:grid;grid-template-columns:1.17fr .83fr;gap:24px;align-items:stretch}
+.bmw-feature-photo{margin:0;position:relative;min-height:420px;background:#cfc3ad;overflow:hidden}
+.bmw-feature-photo img{width:100%;height:100%;min-height:420px;object-fit:cover;display:block;filter:saturate(.82) sepia(.08)}
+.bmw-feature-photo figcaption{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:17px 19px;color:#f8f0e1;background:linear-gradient(0deg,#081a21e8,transparent);font-size:9px;letter-spacing:.14em;text-transform:uppercase}
+.bmw-feature-photo figcaption strong{font:italic 18px var(--serif);font-weight:400;letter-spacing:0;text-transform:none}
+.bmw-feature-copy{background:#fbf5e9;border:1px solid #c8b99d;padding:30px 30px 26px;display:flex;flex-direction:column;justify-content:space-between}
+.bmw-feature-index{font-size:9px;letter-spacing:.18em;color:#987447}
+.bmw-feature-copy p{font-size:13px;line-height:1.82;color:#766e60;margin:16px 0 0}
+.bmw-feature-copy p.bmw-dropcap{font:clamp(22px,2.2vw,29px)/1.32 var(--serif);color:#172b30;margin-top:28px}
+.bmw-official-link{border-top:1px solid #c8b99d;margin-top:26px;padding-top:15px;display:flex;align-items:center;justify-content:space-between;gap:12px;color:#8e4939;font-size:9px;letter-spacing:.15em;text-decoration:none}
+.bmw-official-link b{font-size:18px;font-weight:400}
+.bmw-fact-strip{display:grid;grid-template-columns:repeat(4,1fr);margin:22px 0 72px;background:#102a33;color:#f2e8d4}
+.bmw-fact-strip>div{padding:22px 24px;border-right:1px solid #c6a16a55;display:flex;flex-direction:column;gap:7px}
+.bmw-fact-strip>div:last-child{border-right:0}
+.bmw-fact-strip strong{font:clamp(28px,3.2vw,42px)/1 var(--serif);font-weight:400;color:#e3c38e}
+.bmw-fact-strip span{font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:#c6bda9;line-height:1.5}
+.bmw-subhead{display:grid;grid-template-columns:1fr .9fr;gap:30px;align-items:end;margin-bottom:25px}
+.bmw-subhead h3{font:clamp(31px,4vw,47px)/1.02 var(--serif);font-weight:400;letter-spacing:-.04em;margin:11px 0 0}
+.bmw-subhead>p{font:15px/1.7 var(--serif);color:#766e60;max-width:460px;margin:0 0 3px}
+.bmw-photo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.bmw-photo-card{background:#fbf5e9;border-top:1px solid #c8b99d;min-width:0}
+.bmw-photo-frame{height:235px;background:#d1c7b6;position:relative;overflow:hidden}
+.bmw-photo-frame img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.82) sepia(.08);transition:transform .55s}
+.bmw-photo-card:hover .bmw-photo-frame img{transform:scale(1.035)}
+.bmw-photo-frame>span{position:absolute;left:0;bottom:0;background:#081a21e8;color:#f2e8d4;padding:9px 11px;font-size:8px;letter-spacing:.14em}
+.bmw-photo-caption{padding:17px 18px 19px}
+.bmw-photo-caption h4{font:24px/1.1 var(--serif);font-weight:400;margin:0 0 8px}
+.bmw-photo-caption p{font-size:11px;line-height:1.7;color:#766e60;margin:0}
+.bmw-houses{margin-top:72px;padding-top:33px;border-top:1px solid #c8b99d}
+.bmw-houses-head{margin-bottom:27px}
+.bmw-house-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid #c8b99d;border-left:1px solid #c8b99d}
+.bmw-house-grid article{padding:18px 18px 20px;border-right:1px solid #c8b99d;border-bottom:1px solid #c8b99d;min-height:142px;background:#f5ecdc}
+.bmw-house-grid article>span{font-size:9px;letter-spacing:.16em;color:#987447}
+.bmw-house-grid h4{font:21px/1.1 var(--serif);font-weight:400;margin:12px 0 7px}
+.bmw-house-grid p{font-size:10px;line-height:1.65;color:#766e60;margin:0}
+.bmw-source-note{display:grid;grid-template-columns:.55fr 1.45fr;gap:22px;padding-top:18px;margin-top:31px;border-top:1px solid #c8b99d}
+.bmw-source-note>span{font-size:9px;letter-spacing:.15em;color:#8e4939}
+.bmw-source-note p{font-size:10px;line-height:1.7;color:#766e60;margin:0}
+.bmw-source-note a{color:#8e4939}
+@media(max-width:900px){.bmw-title-row,.bmw-feature-grid,.bmw-subhead{grid-template-columns:1fr;gap:18px}.bmw-feature-copy{min-height:300px}.bmw-photo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.bmw-photo-card:last-child{grid-column:1/-1}.bmw-fact-strip{margin-bottom:58px}.bmw-house-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.bmw-dedicated{padding-top:62px;padding-bottom:66px}.bmw-title-row{gap:13px;margin-bottom:27px}.bmw-feature-photo,.bmw-feature-photo img{min-height:270px}.bmw-feature-copy{padding:22px 19px}.bmw-fact-strip{grid-template-columns:repeat(2,1fr);margin:14px 0 48px}.bmw-fact-strip>div{padding:17px 14px;border-bottom:1px solid #c6a16a55}.bmw-fact-strip>div:nth-child(2){border-right:0}.bmw-fact-strip>div:nth-child(3),.bmw-fact-strip>div:nth-child(4){border-bottom:0}.bmw-photo-grid{grid-template-columns:1fr}.bmw-photo-card:last-child{grid-column:auto}.bmw-photo-frame{height:215px}.bmw-houses{margin-top:52px;padding-top:25px}.bmw-house-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.bmw-house-grid article{padding:15px 13px;min-height:135px}.bmw-house-grid h4{font-size:19px}.bmw-source-note{grid-template-columns:1fr;gap:8px}.bmw-feature-photo figcaption{font-size:7px}.bmw-feature-photo figcaption strong{font-size:15px}}
+@media(prefers-reduced-motion:reduce){.bmw-photo-frame img{transition:none}}
 </style></head><body class="museum-page" data-page="collection"><div class="site-shell"><div class="progress" id="pageProgress"></div><header class="top"><nav class="nav"><a class="brand" href="index.html"><span class="brand-mark">RA</span><span class="brand-type"><small>THE</small> RAILWAY AGE</span></a><div class="links"><a href="index.html">HOME</a><a href="timeline.html">CHRONOLOGY</a><a href="anatomy.html">ANATOMY</a><a href="engineering.html">ENGINEERING</a><a href="evolution.html">EVOLUTION</a><a href="aviation.html">AVIATION</a><a href="collection.html">COLLECTION</a></div><div class="language-control"><label class="language-label" for="languageSelect">LANG</label><select aria-label="Select language" id="languageSelect"><option value="ru">RU</option><option value="en">EN</option><option value="uz">UZ</option></select></div><div class="tools"><button class="mode" id="modeBtn">▣ DESKTOP MODE</button><button class="menu" id="menuBtn">☰ MENU</button></div></nav><div class="mobile" id="mobileMenu"><a href="index.html">Home</a><a href="timeline.html">Chronology</a><a href="anatomy.html">Anatomy</a><a href="engineering.html">Engineering</a><a href="evolution.html">Evolution</a><a href="aviation.html">Aviation</a><a href="collection.html">Collection</a></div></header>
-
-
 <main class="museum-main">
 <section class="museum-hero">
 <div class="wrap">
@@ -213,7 +261,69 @@
 <div class="museum-credits"><span>IMAGE &amp; SOURCE NOTE</span><p data-museum-key="creditsText">Historical object photographs are credited to their original Wikimedia Commons contributors. This digital museum is an educational concept, not an official collection inventory.</p><a href="assets/MEDIA-CREDITS.md" rel="noopener" target="_blank">VIEW MEDIA CREDITS ↗</a></div>
 </div>
 </section>
-</main><footer class="footer"><a class="brand" href="index.html"><span class="brand-mark">RA</span><span class="brand-type"><small>THE</small> RAILWAY AGE</span></a><div class="footer-nav"><a href="index.html">Home</a><a href="timeline.html">Chronology</a><a href="anatomy.html">Anatomy</a><a href="engineering.html">Engineering</a><a href="evolution.html">Evolution</a><a href="aviation.html">Aviation</a><a href="collection.html">Collection</a></div><p>THE RAILWAY AGE · A MUSEUM OF MOTION</p><p>RAILWAYS · ENGINEERING · FLIGHT</p><p class="credits">Selected heritage images: Wikimedia Commons contributors. Image credits and reuse terms are listed on the Collection page.</p></footer><script src="assets/app.js?v=20261128-i"></script><script>
+<section class="bmw-dedicated section" id="bmw-museum">
+<div class="wrap">
+<div class="bmw-title-row reveal">
+<div>
+<div class="eyebrow" data-bmw-key="kicker">A SEPARATE MUSEUM · MUNICH, GERMANY</div>
+<h2><span data-bmw-key="titleFirst">The BMW Museum</span><br/><em data-bmw-key="titleSecond">A century in motion.</em></h2>
+</div>
+<p data-bmw-key="lead">A dedicated look at the cars, ideas and design language of BMW — from small city cars and grand touring machines to motorsport legends and rolling works of art.</p>
+</div>
+<div class="bmw-feature-grid">
+<figure class="bmw-feature-photo reveal">
+<img alt="BMW Museum display with a yellow Isetta and an orange BMW 2002" decoding="async" loading="lazy" src="https://www.bmwgroup-classic.com/de/unternehmen/museum/_jcr_content/main/container_layout_1672997876/tabs/item_1/columncontrol/columncontrolparsys/image.coreimg.jpeg/1762951209831/bmw-museum-exponate-rhx0531-3x2.jpeg"/>
+<figcaption><span>BMW GROUP CLASSIC · MUNICH</span><strong data-bmw-key="heroCaption">Small icons. Big history.</strong></figcaption>
+</figure>
+<div class="bmw-feature-copy reveal">
+<div class="bmw-feature-index">01 — THE COLLECTION</div>
+<p class="bmw-dropcap" data-bmw-key="introOne">Opened in May 1973, the BMW Museum presents the history of the company, its vehicles and the ideas behind them.</p>
+<p data-bmw-key="introTwo">Its permanent exhibition brings together cars, motorcycles and engines from more than a century of BMW history. The experience is organised as a journey through design, technology, company history and motorsport.</p>
+<a class="bmw-official-link" href="https://www.bmwgroup-classic.com/en/company/museum.html" rel="noopener" target="_blank"><span data-bmw-key="officialLink">DISCOVER THE OFFICIAL BMW MUSEUM</span><b>↗</b></a>
+</div>
+</div>
+<div class="bmw-fact-strip reveal">
+<div><strong>1973</strong><span data-bmw-key="factOne">Museum opened in Munich</span></div>
+<div><strong>4,000 m²</strong><span data-bmw-key="factTwo">Permanent exhibition area</span></div>
+<div><strong>7</strong><span data-bmw-key="factThree">Exhibition houses</span></div>
+<div><strong>100+</strong><span data-bmw-key="factFour">Years of BMW history</span></div>
+</div>
+<div class="bmw-subhead reveal">
+<div><div class="eyebrow" data-bmw-key="galleryKicker">CARS · CRAFT · CULTURE</div><h3 data-bmw-key="galleryTitle">More than a showroom.</h3></div>
+<p data-bmw-key="galleryLead">The museum places automobiles in context: as engineering achievements, design objects, competition machines and reflections of their time.</p>
+</div>
+<div class="bmw-photo-grid">
+<article class="bmw-photo-card reveal">
+<div class="bmw-photo-frame"><img alt="BMW Art Cars displayed in a circular museum gallery" decoding="async" loading="lazy" src="https://www.bmwgroup-classic.com/en/company/museum/_jcr_content/main/container_layout_167/tabs/item_1742213185264/columncontrol_copy/columncontrolparsys/stack/image.coreimg.jpeg/1762951307599/bmw-museum-exponate-art-cars-3x2.jpeg"/><span>02 / ART &amp; AUTOMOBILE</span></div>
+<div class="bmw-photo-caption"><h4 data-bmw-key="artCarsTitle">BMW Art Cars</h4><p data-bmw-key="artCarsText">Artists transform the automobile into a moving canvas, bringing art and engineering into the same gallery.</p></div>
+</article>
+<article class="bmw-photo-card reveal">
+<div class="bmw-photo-frame"><img alt="BMW Museum Belle Macchine exhibition with classic cars on a spiral gallery" decoding="async" loading="lazy" src="https://mediapool.bmwgroup.com/cache/P9/202506/P90602784/P90602784--belle-macchine-italian-automotive-design-at-bmw-installation-shot-bmw-museum-2025-06-2025-2249px.jpg"/><span>03 / DESIGN HISTORY</span></div>
+<div class="bmw-photo-caption"><h4 data-bmw-key="designTitle">Design in motion</h4><p data-bmw-key="designText">A gallery route reveals how proportions, materials and styling changed across generations of cars.</p></div>
+</article>
+<article class="bmw-photo-card reveal">
+<div class="bmw-photo-frame"><img alt="BMW Museum display with historic vehicles on illuminated platforms" decoding="async" loading="lazy" src="https://mediapool.bmwgroup.com/cache/P9/202502/P90587221/P90587221-bmw-museum-neu-kuratierter-raum-der-begegnung-02-2025-2249px.jpg"/><span>04 / CLASSIC MODELS</span></div>
+<div class="bmw-photo-caption"><h4 data-bmw-key="classicsTitle">Icons of the road</h4><p data-bmw-key="classicsText">From the compact Isetta to the 2002, familiar models show how changing needs shaped car design.</p></div>
+</article>
+</div>
+<div class="bmw-houses reveal">
+<div class="bmw-subhead bmw-houses-head">
+<div><div class="eyebrow" data-bmw-key="housesKicker">INSIDE THE MUSEUM</div><h3 data-bmw-key="housesTitle">Seven exhibition houses.</h3></div>
+<p data-bmw-key="housesLead">The permanent exhibition is divided into themed spaces, each exploring a different part of BMW history.</p>
+</div>
+<div class="bmw-house-grid">
+<article><span>01</span><h4 data-bmw-key="houseDesign">Design</h4><p data-bmw-key="houseDesignText">How ideas become recognisable forms.</p></article>
+<article><span>02</span><h4 data-bmw-key="houseCompany">Company</h4><p data-bmw-key="houseCompanyText">The people, origins and story of BMW.</p></article>
+<article><span>03</span><h4 data-bmw-key="houseMotorcycle">Motorcycle</h4><p data-bmw-key="houseMotorcycleText">Two-wheel engineering and heritage.</p></article>
+<article><span>04</span><h4 data-bmw-key="houseTechnology">Technology</h4><p data-bmw-key="houseTechnologyText">Engines, innovation and technical solutions.</p></article>
+<article><span>05</span><h4 data-bmw-key="houseMotorsport">Motorsport</h4><p data-bmw-key="houseMotorsportText">Racing machines and competition history.</p></article>
+<article><span>06</span><h4 data-bmw-key="houseSeries">Series</h4><p data-bmw-key="houseSeriesText">The evolution of model families.</p></article>
+<article><span>07</span><h4 data-bmw-key="houseBrand">Brand</h4><p data-bmw-key="houseBrandText">Communication, identity and culture.</p></article>
+</div>
+</div>
+<div class="bmw-source-note"><span>RESEARCH &amp; IMAGE SOURCES</span><p><a href="https://www.bmwgroup-classic.com/en/company/museum.html" rel="noopener" target="_blank">BMW Group Classic — BMW Museum</a> · <a href="https://www.bmw-welt.com/en/ausstellungen/ausstellungen-im-bmw-museum/uebersicht.html" rel="noopener" target="_blank">BMW Museum exhibitions</a>. Official BMW Group images are credited to their respective publishers; usage remains subject to source terms.</p></div>
+</div>
+</section></main><footer class="footer"><a class="brand" href="index.html"><span class="brand-mark">RA</span><span class="brand-type"><small>THE</small> RAILWAY AGE</span></a><div class="footer-nav"><a href="index.html">Home</a><a href="timeline.html">Chronology</a><a href="anatomy.html">Anatomy</a><a href="engineering.html">Engineering</a><a href="evolution.html">Evolution</a><a href="aviation.html">Aviation</a><a href="collection.html">Collection</a></div><p>THE RAILWAY AGE · A MUSEUM OF MOTION</p><p>RAILWAYS · ENGINEERING · FLIGHT</p><p class="credits">Selected heritage images: Wikimedia Commons contributors. Image credits and reuse terms are listed on the Collection page.</p></footer><script src="assets/app.js?v=20261128-i"></script><script>
 (()=>{
  const copy={
   en:{eyebrow:'06 / THE RAILWAY AGE MUSEUM',heroLine1:'A museum shaped',heroLine2:'by movement.',heroNote:'An architectural journey through the machines that changed how the world moves.',buildingCaption:'The rotunda — a single architectural loop',asideTitle:'One building.<br>One continuous story.',asideText:'Inspired by the circular form and rising exhibition route of Munich’s BMW Museum, this concept turns the railway collection into a journey that unfolds floor by floor.',exploreRoute:'EXPLORE THE SPIRAL ROUTE',architectureKicker:'ARCHITECTURE OF MOVEMENT',architectureTitle:'The building becomes<br><em>part of the exhibition.</em>',architectureLead:'Instead of a row of separate rooms, the museum is imagined as one rising gallery. Visitors follow a gentle spiral, discovering a new chapter of transport history at every turn.',architecturePoint1Title:'The rotunda',architecturePoint1Text:'A calm, circular centre gives the museum a recognisable silhouette and lets every gallery feel connected to the whole.',architecturePoint2Title:'The rising ramp',architecturePoint2Text:'A continuous path carries visitors upward without interrupting the story — from the first steam experiments to modern transport.',architecturePoint3Title:'The open galleries',architecturePoint3Text:'Objects, drawings and full-scale machines are placed along the route, with views back into the central space.',architectureNote:'A design interpretation inspired by the BMW Museum’s architectural language — not a replica of its building or exhibitions.',routeKicker:'THE SPIRAL ROUTE',routeTitle:'Five levels.<br><em>Five chapters.</em>',routeLead:'Choose a floor to follow the museum’s journey. Each level introduces a different force that shaped modern transport.',floor0Nav:'Origins',floor1Nav:'Steam power',floor2Nav:'Engineering',floor3Nav:'The network',floor4Nav:'Beyond the rails',objectsKicker:'ALONG THE ROUTE',objectsTitle:'Machines with<br><em>a story to tell.</em>',objectsLead:'The architecture sets the rhythm. The collection gives each stop its meaning: surviving machines, technical drawings and spaces built around the railway.',objectRocketText:'A landmark locomotive whose form reveals the rapid development of early steam engineering.',objectDrawingText:'Drawings make hidden systems visible: boiler, cylinders, wheels and the transfer of force.',objectStationText:'Iron, glass and carefully planned space turned the station into a public gateway to the railway age.',objectFlightText:'The story continues into the air, where lightweight structures and engines opened another chapter in movement.',creditsText:'Historical object photographs are credited to their original Wikimedia Commons contributors. This digital museum is an educational concept, not an official collection inventory.',floor0Title:'The first experiments',floor0Text:'Enter the age of steam through early experiments, workshop sketches and the first machines built to move along iron rails.',floor1Title:'Power under pressure',floor1Text:'Explore the boiler, cylinder and driving wheel — the mechanical heart of the steam locomotive and the force that reshaped distance.',floor2Title:'The craft of engineering',floor2Text:'Follow the work of designers, foundries and railway workshops through drawings, materials and the parts that made a locomotive reliable.',floor3Title:'A network takes shape',floor3Text:'Stations, bridges, signals and timetables turn separate lines into a connected public transport system.',floor4Title:'Beyond the railway',floor4Text:'From the railway to early flight, discover how the same pursuit of power, lightness and control carried transport into a new dimension.'},
@@ -228,4 +338,15 @@
  const selector=document.querySelector('#languageSelect');if(selector)selector.addEventListener('change',()=>setTimeout(applyCopy,0));
  applyCopy();
 })();
-</script></div></body></html>
+</script></div><script>
+(()=>{
+ const copy={
+  en:{kicker:'A SEPARATE MUSEUM · MUNICH, GERMANY',titleFirst:'The BMW Museum',titleSecond:'A century in motion.',lead:'A dedicated look at the cars, ideas and design language of BMW — from small city cars and grand touring machines to motorsport legends and rolling works of art.',heroCaption:'Small icons. Big history.',introOne:'Opened in May 1973, the BMW Museum presents the history of the company, its vehicles and the ideas behind them.',introTwo:'Its permanent exhibition brings together cars, motorcycles and engines from more than a century of BMW history. The experience is organised as a journey through design, technology, company history and motorsport.',officialLink:'DISCOVER THE OFFICIAL BMW MUSEUM',factOne:'Museum opened in Munich',factTwo:'Permanent exhibition area',factThree:'Exhibition houses',factFour:'Years of BMW history',galleryKicker:'CARS · CRAFT · CULTURE',galleryTitle:'More than a showroom.',galleryLead:'The museum places automobiles in context: as engineering achievements, design objects, competition machines and reflections of their time.',artCarsTitle:'BMW Art Cars',artCarsText:'Artists transform the automobile into a moving canvas, bringing art and engineering into the same gallery.',designTitle:'Design in motion',designText:'A gallery route reveals how proportions, materials and styling changed across generations of cars.',classicsTitle:'Icons of the road',classicsText:'From the compact Isetta to the 2002, familiar models show how changing needs shaped car design.',housesKicker:'INSIDE THE MUSEUM',housesTitle:'Seven exhibition houses.',housesLead:'The permanent exhibition is divided into themed spaces, each exploring a different part of BMW history.',houseDesign:'Design',houseDesignText:'How ideas become recognisable forms.',houseCompany:'Company',houseCompanyText:'The people, origins and story of BMW.',houseMotorcycle:'Motorcycle',houseMotorcycleText:'Two-wheel engineering and heritage.',houseTechnology:'Technology',houseTechnologyText:'Engines, innovation and technical solutions.',houseMotorsport:'Motorsport',houseMotorsportText:'Racing machines and competition history.',houseSeries:'Series',houseSeriesText:'The evolution of model families.',houseBrand:'Brand',houseBrandText:'Communication, identity and culture.'},
+  ru:{kicker:'ОТДЕЛЬНЫЙ МУЗЕЙ · МЮНХЕН, ГЕРМАНИЯ',titleFirst:'Музей BMW',titleSecond:'Век в движении.',lead:'Отдельный раздел о машинах, идеях и дизайнерском языке BMW — от городских автомобилей до гоночных легенд и автомобилей-арт-объектов.',heroCaption:'Маленькие иконы. Большая история.',introOne:'Открытый в мае 1973 года, музей BMW рассказывает об истории компании, её автомобилях и идеях, стоящих за ними.',introTwo:'Постоянная экспозиция объединяет автомобили, мотоциклы и двигатели более чем за столетие истории BMW. Маршрут раскрывает дизайн, технологии, историю компании и автоспорт.',officialLink:'ОФИЦИАЛЬНЫЙ САЙТ МУЗЕЯ BMW',factOne:'Музей открыт в Мюнхене',factTwo:'Площадь постоянной экспозиции',factThree:'Тематических залов',factFour:'Лет истории BMW',galleryKicker:'АВТОМОБИЛИ · МАСТЕРСТВО · КУЛЬТУРА',galleryTitle:'Больше, чем автосалон.',galleryLead:'Музей показывает автомобили в контексте: как инженерные достижения, объекты дизайна, гоночные машины и отражение своей эпохи.',artCarsTitle:'BMW Art Cars',artCarsText:'Художники превращают автомобиль в движущееся полотно, объединяя искусство и инженерию в одной галерее.',designTitle:'Дизайн в движении',designText:'Экспозиция показывает, как пропорции, материалы и стиль менялись от поколения к поколению.',classicsTitle:'Легенды дорог',classicsText:'От компактной Isetta до BMW 2002: знакомые модели показывают, как потребности меняли автомобильный дизайн.',housesKicker:'ВНУТРИ МУЗЕЯ',housesTitle:'Семь тематических пространств.',housesLead:'Постоянная экспозиция разделена на тематические зоны, каждая раскрывает отдельную часть истории BMW.',houseDesign:'Дизайн',houseDesignText:'Как идеи превращаются в узнаваемые формы.',houseCompany:'Компания',houseCompanyText:'Люди, истоки и история BMW.',houseMotorcycle:'Мотоциклы',houseMotorcycleText:'Инженерия и наследие двухколёсной техники.',houseTechnology:'Технологии',houseTechnologyText:'Двигатели, инновации и технические решения.',houseMotorsport:'Автоспорт',houseMotorsportText:'Гоночные машины и история соревнований.',houseSeries:'Модельные серии',houseSeriesText:'Эволюция семейств автомобилей.',houseBrand:'Бренд',houseBrandText:'Коммуникация, идентичность и культура.'},
+  uz:{kicker:'ALOHIDA MUZEY · MYUNXEN, GERMANIYA',titleFirst:'BMW muzeyi',titleSecond:'Harakatdagi bir asr.',lead:'BMW avtomobillari, g‘oyalari va dizayniga bag‘ishlangan alohida bo‘lim — ixcham shahar avtomobillaridan tortib poyga afsonalari va san’at asarlarigacha.',heroCaption:'Kichik ramzlar. Katta tarix.',introOne:'1973-yil may oyida ochilgan BMW muzeyi kompaniya, avtomobillar va ularning ortidagi g‘oyalar tarixini namoyish etadi.',introTwo:'Doimiy ekspozitsiyada BMW tarixining bir asrdan ortiq davriga oid avtomobillar, mototsikllar va dvigatellar jamlangan. Ko‘rgazma dizayn, texnologiya, kompaniya tarixi va avtosport bo‘ylab sayohat shaklida tashkil etilgan.',officialLink:'BMW MUZEYINING RASMIY SAYTI',factOne:'Muzey Myunxenda ochilgan',factTwo:'Doimiy ekspozitsiya maydoni',factThree:'Ko‘rgazma bo‘limlari',factFour:'Yildan ortiq BMW tarixi',galleryKicker:'AVTOMOBILLAR · MAHORAT · MADANIYAT',galleryTitle:'Bu oddiy avtosalon emas.',galleryLead:'Muzey avtomobillarni muhandislik yutug‘i, dizayn obyekti, poyga mashinasi va o‘z davrining timsoli sifatida ko‘rsatadi.',artCarsTitle:'BMW Art Cars',artCarsText:'Rassomlar avtomobilni harakatdagi san’at asariga aylantirib, san’at va muhandislikni bir galereyada birlashtiradi.',designTitle:'Harakatdagi dizayn',designText:'Ko‘rgazma avtomobil proporsiyasi, materiallari va uslubi avlodlar davomida qanday o‘zgarganini ko‘rsatadi.',classicsTitle:'Yo‘l afsonalari',classicsText:'Ixcham Isetta’dan BMW 2002 gacha bo‘lgan modellar avtomobil dizaynini ehtiyojlar qanday shakllantirganini ko‘rsatadi.',housesKicker:'MUZEY ICHIDA',housesTitle:'Yetti ko‘rgazma bo‘limi.',housesLead:'Doimiy ekspozitsiya BMW tarixining turli jihatlarini ochib beruvchi mavzuli makonlarga bo‘lingan.',houseDesign:'Dizayn',houseDesignText:'G‘oyalar qanday taniqli shaklga aylanadi.',houseCompany:'Kompaniya',houseCompanyText:'BMW tarixi, kelib chiqishi va insonlari.',houseMotorcycle:'Mototsikllar',houseMotorcycleText:'Ikki g‘ildirakli texnika muhandisligi va merosi.',houseTechnology:'Texnologiya',houseTechnologyText:'Dvigatellar, innovatsiyalar va texnik yechimlar.',houseMotorsport:'Avtosport',houseMotorsportText:'Poyga mashinalari va musobaqalar tarixi.',houseSeries:'Model qatorlari',houseSeriesText:'Avtomobil oilalarining rivojlanishi.',houseBrand:'Brend',houseBrandText:'Muloqot, o‘ziga xoslik va madaniyat.'}
+ };
+ function paint(){const lang=['ru','uz','en'].includes(document.documentElement.lang)?document.documentElement.lang:'en';const dict=copy[lang]||copy.en;document.querySelectorAll('[data-bmw-key]').forEach(el=>{const value=dict[el.dataset.bmwKey];if(value!==undefined)el.textContent=value;});}
+ const selector=document.querySelector('#languageSelect');if(selector)selector.addEventListener('change',()=>setTimeout(paint,0));
+ paint();
+})();
+</script></body></html>
