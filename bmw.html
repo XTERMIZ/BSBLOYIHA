@@ -208,8 +208,7 @@
 </section>
 </main>
 <footer class="footer"><a class="brand" href="index.html"><span class="brand-mark">RA</span><span class="brand-type"><small>THE</small> RAILWAY AGE</span></a><div class="footer-nav"><a href="index.html">Home</a><a href="timeline.html">Chronology</a><a href="anatomy.html">Anatomy</a><a href="engineering.html">Engineering</a><a href="evolution.html">Evolution</a><a href="aviation.html">Aviation</a><a href="collection.html">Collection</a><a href="bmw.html">BMW Museum</a></div><p>THE RAILWAY AGE · A MUSEUM OF MOTION</p><p>RAILWAYS · ENGINEERING · FLIGHT</p><p class="credits">Selected heritage images: Wikimedia Commons contributors. Image credits and reuse terms are listed on the Collection page.</p></footer><script src="assets/app.js?v=20261128-i"></script><script type="module">
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
-(()=>{
+(async()=>{
  const canvas=document.getElementById('bmw3dCanvas');
  const stage=document.getElementById('bmw3dStage');
  const fallback=document.getElementById('bmw3dFallback');
@@ -219,6 +218,7 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
  const resetButton=document.getElementById('bmwResetBtn');
  if(!canvas||!stage)return;
  try{
+  const THREE=await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js');
   const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
   renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
   renderer.outputColorSpace=THREE.SRGBColorSpace;
