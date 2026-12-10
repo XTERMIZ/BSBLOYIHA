@@ -1,0 +1,67 @@
+/* BMW Museum interactive expansion */
+.bmw-pro-controls{display:grid;gap:15px;margin-top:22px;padding-top:17px;border-top:1px solid #c6a16a55}
+.bmw-pro-block{display:grid;gap:8px}
+.bmw-pro-label{font-size:7px;letter-spacing:.16em;color:#e3c38e;text-transform:uppercase}
+.bmw-view-buttons,.bmw-floor-buttons{display:flex;flex-wrap:wrap;gap:5px}
+.bmw-view-buttons button,.bmw-floor-buttons button{border:1px solid #c6a16a66;background:transparent;color:#eee4d1;padding:8px 9px;font:7px var(--sans);letter-spacing:.08em;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.bmw-view-buttons button.active,.bmw-floor-buttons button.active,.bmw-view-buttons button:hover,.bmw-floor-buttons button:hover{background:#c6a16a;color:#081a21;border-color:#c6a16a}
+.bmw-toggle-list{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.bmw-toggle-list label{display:flex;align-items:center;gap:7px;color:#c8bda8;font-size:8px;line-height:1.4;cursor:pointer}
+.bmw-toggle-list input{accent-color:#c6a16a;width:13px;height:13px}
+.bmw-floor-note{font:italic 12px/1.5 var(--serif);color:#c7b48f;margin:0}
+.bmw-stage-hud{position:absolute;z-index:4;top:42px;left:15px;right:15px;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}
+.bmw-stage-chip{border:1px solid #d9bd8266;background:#0718209c;color:#e3c38e;padding:7px 9px;font-size:7px;letter-spacing:.12em;backdrop-filter:blur(8px)}
+.bmw-stage-hint{color:#bcb29f;font-size:7px;letter-spacing:.1em;text-align:right;text-shadow:0 1px 5px #000}
+.bmw-photo-wall{background:#f8f1e4}
+.bmw-photo-grid{display:grid;grid-template-columns:1.15fr .85fr .85fr;grid-template-rows:220px 220px;gap:12px}
+.bmw-photo-card{margin:0;position:relative;overflow:hidden;background:#182d33;min-height:0}
+.bmw-photo-card:first-child{grid-row:span 2}
+.bmw-photo-card img{width:100%;height:100%;display:block;object-fit:cover;filter:sepia(.1) saturate(.78);transition:transform .8s cubic-bezier(.2,.75,.2,1),filter .5s}
+.bmw-photo-card:hover img{transform:scale(1.055);filter:sepia(0) saturate(1)}
+.bmw-photo-card:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,#081a21e8);pointer-events:none}
+.bmw-photo-card figcaption{position:absolute;z-index:2;bottom:0;left:0;right:0;padding:16px;color:#f2e8d4;display:grid;gap:5px}
+.bmw-photo-card figcaption strong{font:italic 19px var(--serif);font-weight:400}
+.bmw-photo-card figcaption span{font-size:7px;letter-spacing:.14em;color:#e3c38e}
+.bmw-photo-open{position:absolute;inset:0;z-index:3;border:0;background:transparent;cursor:zoom-in}
+.bmw-photo-credits{font-size:8px;line-height:1.7;color:#847967;margin:13px 0 0}
+.bmw-photo-credits a{color:#8e4939;text-decoration:none;border-bottom:1px solid #8e493955}
+.bmw-explorer{background:#0a1d25;color:#f2e8d4}
+.bmw-explorer .bmw-section-intro>p{color:#c4b99f}
+.bmw-explorer .bmw-section-intro h2 em{color:#e3c38e}
+.bmw-houses-layout{display:grid;grid-template-columns:.8fr 1.2fr;gap:18px}
+.bmw-house-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;align-content:start}
+.bmw-house-tabs button{background:transparent;border:1px solid #c6a16a55;color:#d8cbb3;padding:14px 12px;text-align:left;display:flex;align-items:center;gap:12px;font-size:8px;letter-spacing:.1em;cursor:pointer;transition:.25s}
+.bmw-house-tabs button span{font:italic 14px var(--serif);color:#c6a16a}
+.bmw-house-tabs button.active,.bmw-house-tabs button:hover{background:#c6a16a;color:#081a21;border-color:#c6a16a}
+.bmw-house-tabs button.active span,.bmw-house-tabs button:hover span{color:#081a21}
+.bmw-house-detail{min-height:250px;border:1px solid #c6a16a66;padding:25px;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
+.bmw-house-detail:before{content:"";position:absolute;width:250px;height:250px;border:1px solid #c6a16a33;border-radius:50%;right:-60px;top:-95px;box-shadow:0 0 0 22px #c6a16a0b,0 0 0 44px #c6a16a08}
+.bmw-house-number{font-size:8px;letter-spacing:.18em;color:#e3c38e}
+.bmw-house-detail h3{font-size:clamp(32px,4vw,48px);line-height:1;margin:12px 0;position:relative}
+.bmw-house-detail p{font:15px/1.7 var(--serif);color:#c9c0ae;max-width:530px;margin:0;position:relative}
+.bmw-house-detail .bmw-house-fact{font-size:8px;letter-spacing:.13em;color:#c6a16a;margin-top:20px;position:relative}
+.bmw-quiz{background:#f2e8d4}
+.bmw-quiz-panel{max-width:850px;margin:auto;border:1px solid #c6b89d;background:#fbf6ec;padding:26px}
+.bmw-quiz-top{display:flex;justify-content:space-between;gap:12px;align-items:center;font-size:8px;letter-spacing:.14em;color:#8e4939}
+.bmw-quiz-progress{height:3px;background:#e0d4bd;margin:15px 0 22px;overflow:hidden}
+.bmw-quiz-progress span{height:100%;display:block;width:0;background:#8e4939;transition:width .3s}
+.bmw-quiz-question{font:clamp(23px,3vw,34px)/1.15 var(--serif);color:#172a2d;margin:0 0 20px}
+.bmw-quiz-options{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.bmw-quiz-options button{border:1px solid #cfc1a5;background:transparent;color:#4c4b42;padding:13px;text-align:left;font-size:10px;cursor:pointer;transition:.2s}
+.bmw-quiz-options button:hover:not(:disabled){border-color:#8e4939;background:#8e493910}
+.bmw-quiz-options button.correct{background:#dfe8d8;border-color:#6f8763;color:#29472d}
+.bmw-quiz-options button.incorrect{background:#f3e0d8;border-color:#aa6554;color:#703e31}
+.bmw-quiz-feedback{font:italic 14px/1.5 var(--serif);color:#655d4e;min-height:23px;margin:14px 0 0}
+.bmw-quiz-bottom{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid #d9cdb5;margin-top:18px;padding-top:15px}
+.bmw-quiz-score{font-size:8px;letter-spacing:.13em;color:#84765e}
+.bmw-quiz-next{border:0;background:#102a33;color:#f2e8d4;padding:12px 16px;font-size:8px;letter-spacing:.12em;cursor:pointer}
+.bmw-quiz-next:disabled{opacity:.35;cursor:not-allowed}
+.bmw-photo-dialog{width:min(1000px,calc(100vw - 28px));max-width:none;max-height:90vh;border:1px solid #c6a16a;background:#071820;padding:12px;color:#f2e8d4}
+.bmw-photo-dialog::backdrop{background:#02090de8;backdrop-filter:blur(5px)}
+.bmw-photo-dialog img{display:block;max-width:100%;max-height:76vh;width:auto;height:auto;margin:auto;object-fit:contain}
+.bmw-dialog-close{display:flex;justify-content:space-between;align-items:center;width:100%;border:0;background:transparent;color:#e3c38e;padding:5px 4px 12px;font-size:8px;letter-spacing:.15em;cursor:pointer}
+.bmw-dialog-caption{font:italic 13px var(--serif);color:#d1c5af;padding:11px 4px 3px}
+.bmw-model-disclaimer{max-width:920px}
+@media(max-width:900px){.bmw-photo-grid{grid-template-columns:1fr 1fr;grid-template-rows:220px 180px 180px}.bmw-photo-card:first-child{grid-row:span 2}.bmw-houses-layout{grid-template-columns:1fr}.bmw-house-tabs{grid-template-columns:repeat(4,1fr)}.bmw-house-tabs button{padding:10px 8px;font-size:7px}.bmw-house-detail{min-height:220px}}
+@media(max-width:560px){.bmw-pro-controls{gap:13px}.bmw-toggle-list{grid-template-columns:1fr 1fr}.bmw-stage-hud{top:40px;left:9px;right:9px}.bmw-stage-chip,.bmw-stage-hint{font-size:6px}.bmw-photo-grid{grid-template-columns:1fr 1fr;grid-template-rows:210px 145px 145px;gap:7px}.bmw-photo-card:first-child{grid-row:span 2}.bmw-photo-card figcaption{padding:10px}.bmw-photo-card figcaption strong{font-size:15px}.bmw-house-tabs{grid-template-columns:1fr 1fr}.bmw-house-tabs button{font-size:7px}.bmw-house-detail{padding:20px;min-height:210px}.bmw-quiz-panel{padding:18px}.bmw-quiz-options{grid-template-columns:1fr}.bmw-quiz-bottom{align-items:flex-start}.bmw-quiz-next{padding:10px 12px}}
+@media(prefers-reduced-motion:reduce){.bmw-photo-card img,.bmw-view-buttons button,.bmw-floor-buttons button,.bmw-house-tabs button,.bmw-quiz-progress span{transition:none!important}}
