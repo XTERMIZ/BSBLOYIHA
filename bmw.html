@@ -152,23 +152,23 @@
 <div class="bmw-build-legend"><div><i class="bmw-dot dot-base"></i><span data-bmw-page="legendBase">01 · Foundation</span></div><div><i class="bmw-dot dot-level"></i><span data-bmw-page="legendFloors">02 · Exhibition levels</span></div><div><i class="bmw-dot dot-glass"></i><span data-bmw-page="legendShell">03 · Glass envelope</span></div><div><i class="bmw-dot dot-ramp"></i><span data-bmw-page="legendRamp">04 · Spiral route</span></div></div>
 <div class="bmw-pro-controls">
   <div class="bmw-pro-block">
-    <span class="bmw-pro-label">CAMERA · SELECT A VIEW</span>
+    <span class="bmw-pro-label" data-bmw-extra="cameraLabel">CAMERA · SELECT A VIEW</span>
     <div class="bmw-view-buttons" role="group" aria-label="Camera presets">
-      <button class="active" data-view="overview" type="button">OVERVIEW</button>
-      <button data-view="bowl" type="button">ROTUNDA</button>
-      <button data-view="entrance" type="button">ENTRANCE</button>
+      <button class="active" data-view="overview" type="button" data-bmw-extra="viewOverview">OVERVIEW</button>
+      <button data-view="bowl" type="button" data-bmw-extra="viewRotunda">ROTUNDA</button>
+      <button data-view="entrance" type="button" data-bmw-extra="viewEntrance">ENTRANCE</button>
     </div>
   </div>
   <div class="bmw-pro-block">
-    <span class="bmw-pro-label">SCENE OPTIONS</span>
+    <span class="bmw-pro-label" data-bmw-extra="sceneLabel">SCENE OPTIONS</span>
     <div class="bmw-toggle-list">
-      <label><input id="bmwNightToggle" type="checkbox"/> NIGHT LIGHTING</label>
-      <label><input id="bmwExplodedToggle" type="checkbox"/> EXPLODED VIEW</label>
-      <label><input id="bmwRampToggle" type="checkbox" checked/> SHOW SPIRAL RAMP</label>
+      <label><input id="bmwNightToggle" type="checkbox"/><span data-bmw-extra="nightLabel">NIGHT LIGHTING</span></label>
+      <label><input id="bmwExplodedToggle" type="checkbox"/><span data-bmw-extra="explodedLabel">EXPLODED VIEW</span></label>
+      <label><input id="bmwRampToggle" type="checkbox" checked/><span data-bmw-extra="rampLabel">SHOW SPIRAL RAMP</span></label>
     </div>
   </div>
   <div class="bmw-pro-block">
-    <span class="bmw-pro-label">EXPLORE AN EXHIBITION LEVEL</span>
+    <span class="bmw-pro-label" data-bmw-extra="floorLabel">EXPLORE AN EXHIBITION LEVEL</span>
     <div class="bmw-floor-buttons" id="bmwFloorButtons" role="group" aria-label="Select exhibition level">
       <button class="active" data-floor="0" type="button">01</button>
       <button data-floor="1" type="button">02</button>
@@ -236,33 +236,33 @@
 <section class="bmw-photo-wall section" id="bmw-photo-wall">
   <div class="wrap">
     <div class="bmw-section-intro reveal">
-      <div><div class="eyebrow">THE ARCHIVE IN PICTURES</div><h2>Inside the<br/><em>museum world.</em></h2></div>
-      <p>A visual collection of exhibition spaces, motorsport heritage and newer electric design. Select any photograph to open the larger view.</p>
+      <div><div class="eyebrow" data-bmw-extra="photoKicker">THE ARCHIVE IN PICTURES</div><h2 data-bmw-extra="photoTitle">Inside the<br/><em>museum world.</em></h2></div>
+      <p data-bmw-extra="photoLead">A visual collection of exhibition spaces, motorsport heritage and newer electric design. Select any photograph to open the larger view.</p>
     </div>
     <div class="bmw-photo-grid">
       <figure class="bmw-photo-card reveal">
         <img alt="Classic BMW 3 Series cars exhibited in a BMW Museum gallery" loading="lazy" src="https://bmw.scene7.com/is/image/BMW/Baureihe_3%3A16to7?fit=constrain%2C1&amp;fmt=webp&amp;wid=2560"/>
-        <figcaption><span>01 / MODEL HISTORY</span><strong>Generations on display</strong></figcaption>
+        <figcaption><span data-bmw-extra="photoTag1">01 / MODEL HISTORY</span><strong data-bmw-extra="photoCaption1">Generations on display</strong></figcaption>
         <button class="bmw-photo-open" type="button" aria-label="Open museum model history photograph"></button>
       </figure>
       <figure class="bmw-photo-card reveal">
         <img alt="BMW Museum in Munich illuminated in blue at night" loading="lazy" src="https://wallpapers.com/images/hd/bmw-museum-in-munich-793cvh34jhso46yu.jpg"/>
-        <figcaption><span>02 / ARCHITECTURE</span><strong>The Bowl after dark</strong></figcaption>
+        <figcaption><span data-bmw-extra="photoTag2">02 / ARCHITECTURE</span><strong data-bmw-extra="photoCaption2">The Bowl after dark</strong></figcaption>
         <button class="bmw-photo-open" type="button" aria-label="Open BMW Museum exterior photograph"></button>
       </figure>
       <figure class="bmw-photo-card reveal">
         <img alt="BMW M heritage exhibition with classic performance cars" loading="lazy" src="https://www.van-poelgeest.nl/content/uploads/2022/05/BMW-M-Museum.jpg"/>
-        <figcaption><span>03 / MOTORSPORT</span><strong>A room for M legends</strong></figcaption>
+        <figcaption><span data-bmw-extra="photoTag3">03 / MOTORSPORT</span><strong data-bmw-extra="photoCaption3">A room for M legends</strong></figcaption>
         <button class="bmw-photo-open" type="button" aria-label="Open BMW M exhibition photograph"></button>
       </figure>
       <figure class="bmw-photo-card reveal">
         <img alt="BMW Classic motorsport cars displayed together" loading="lazy" src="https://player.hu/uploads/2023/01/bmw-group-classic-2125.jpg"/>
-        <figcaption><span>04 / BMW CLASSIC</span><strong>Racing heritage</strong></figcaption>
+        <figcaption><span data-bmw-extra="photoTag4">04 / BMW CLASSIC</span><strong data-bmw-extra="photoCaption4">Racing heritage</strong></figcaption>
         <button class="bmw-photo-open" type="button" aria-label="Open BMW Classic motorsport photograph"></button>
       </figure>
       <figure class="bmw-photo-card reveal">
         <img alt="Blue BMW iX3 Neue Klasse electric vehicle" loading="lazy" src="https://res.cloudinary.com/finn-auto/image/fetch/q_auto%2Cf_auto%2Cc_limit/https%3A/cdn.cosmicjs.com/36d11a80-8f04-11f0-97c7-27ca3b174f96-BMWiX3Exterieur.png"/>
-        <figcaption><span>05 / NEUE KLASSE</span><strong>Electric design, next chapter</strong></figcaption>
+        <figcaption><span data-bmw-extra="photoTag5">05 / NEUE KLASSE</span><strong data-bmw-extra="photoCaption5">Electric design, next chapter</strong></figcaption>
         <button class="bmw-photo-open" type="button" aria-label="Open BMW iX3 photograph"></button>
       </figure>
     </div>
@@ -272,8 +272,8 @@
 <section class="bmw-explorer section">
   <div class="wrap">
     <div class="bmw-section-intro reveal">
-      <div><div class="eyebrow light">EXPLORE THE EXHIBITION</div><h2>Seven houses.<br/><em>Seven perspectives.</em></h2></div>
-      <p>Choose a themed exhibition house to explore a different side of BMW history, from design and technology to motorsport and brand culture.</p>
+      <div><div class="eyebrow light" data-bmw-extra="explorerKicker">EXPLORE THE EXHIBITION</div><h2 data-bmw-extra="explorerTitle">Seven houses.<br/><em>Seven perspectives.</em></h2></div>
+      <p data-bmw-extra="explorerLead">Choose a themed exhibition house to explore a different side of BMW history, from design and technology to motorsport and brand culture.</p>
     </div>
     <div class="bmw-houses-layout">
       <div class="bmw-house-tabs" role="tablist" aria-label="BMW Museum exhibition houses">
@@ -297,11 +297,11 @@
 <section class="bmw-quiz section">
   <div class="wrap">
     <div class="bmw-section-intro reveal">
-      <div><div class="eyebrow">THE CURATOR’S CHALLENGE</div><h2>How much do<br/><em>you remember?</em></h2></div>
-      <p>Take a quick three-question tour through the museum’s architecture and BMW history. Each round selects three questions from the archive.</p>
+      <div><div class="eyebrow" data-bmw-extra="quizKicker">THE CURATOR’S CHALLENGE</div><h2 data-bmw-extra="quizTitle">How much do<br/><em>you remember?</em></h2></div>
+      <p data-bmw-extra="quizLead">Take a quick three-question tour through the museum’s architecture and BMW history. Each round selects three questions from the archive.</p>
     </div>
     <div class="bmw-quiz-panel reveal">
-      <div class="bmw-quiz-top"><span id="bmwQuizStep">QUESTION 01 / 03</span><span>BMW MUSEUM · QUICK QUIZ</span></div>
+      <div class="bmw-quiz-top"><span id="bmwQuizStep">QUESTION 01 / 03</span><span data-bmw-extra="quizTop">BMW MUSEUM · QUICK QUIZ</span></div>
       <div class="bmw-quiz-progress"><span id="bmwQuizProgress"></span></div>
       <h3 class="bmw-quiz-question" id="bmwQuizQuestion">In which year did the BMW Museum first open?</h3>
       <div class="bmw-quiz-options" id="bmwQuizOptions"></div>
