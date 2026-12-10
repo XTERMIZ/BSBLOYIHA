@@ -26,7 +26,7 @@
         "Explore the relationship between BMW, its customers, visual identity and the culture around mobility."
       ],
       houseFacts: ["DESIGN · FORM · MATERIAL","PEOPLE · ORIGINS · HISTORY","TWO WHEELS · MOTORCYCLES","ENGINEERING · INNOVATION","RACING · PERFORMANCE","GENERATIONS · MODEL LINES","IDENTITY · CULTURE · COMMUNITY"],
-      quizStart: "QUESTION 01 / 03", quizNext: "NEXT QUESTION", quizAgain: "PLAY AGAIN", quizDone: "ROUND COMPLETE",
+      quizQuestionWord:"QUESTION", quizScoreWord:"SCORE", quizStart: "QUESTION 01 / 03", quizNext: "NEXT QUESTION", quizAgain: "PLAY AGAIN", quizDone: "ROUND COMPLETE",
       quizCorrect: "Correct. Nice work.", quizWrong: "Not quite. Read the note and try the next one.", quizResult: "Your result: {score} / 3",
       quizQuestions: [
         {q:"In which year did the BMW Museum first open?",o:["1966","1973","2008","2016"],a:1,e:"The BMW Museum opened on 18 May 1973."},
@@ -51,7 +51,7 @@
         "Изучите связь BMW с клиентами, визуальную идентичность марки и культуру мобильности."
       ],
       houseFacts: ["ДИЗАЙН · ФОРМА · МАТЕРИАЛЫ","ЛЮДИ · ИСТОКИ · ИСТОРИЯ","ДВА КОЛЕСА · МОТОЦИКЛЫ","ИНЖЕНЕРИЯ · ИННОВАЦИИ","ГОНКИ · ПРОИЗВОДИТЕЛЬНОСТЬ","ПОКОЛЕНИЯ · СЕРИИ","ИДЕНТИЧНОСТЬ · КУЛЬТУРА"],
-      quizStart: "ВОПРОС 01 / 03", quizNext: "СЛЕДУЮЩИЙ ВОПРОС", quizAgain: "ЕЩЁ РАУНД", quizDone: "РАУНД ЗАВЕРШЁН",
+      quizQuestionWord:"ВОПРОС", quizScoreWord:"СЧЁТ", quizStart: "ВОПРОС 01 / 03", quizNext: "СЛЕДУЮЩИЙ ВОПРОС", quizAgain: "ЕЩЁ РАУНД", quizDone: "РАУНД ЗАВЕРШЁН",
       quizCorrect: "Верно! Отличная работа.", quizWrong: "Не совсем. Прочитайте пояснение и переходите дальше.", quizResult: "Ваш результат: {score} / 3",
       quizQuestions: [
         {q:"В каком году впервые открылся музей BMW?",o:["1966","1973","2008","2016"],a:1,e:"Музей BMW открылся 18 мая 1973 года."},
@@ -76,7 +76,7 @@
         "BMW, mijozlar, brendning vizual qiyofasi va harakatlanish madaniyati o‘rtasidagi bog‘liqlikni o‘rganing."
       ],
       houseFacts: ["DIZAYN · SHAKL · MATERIALLAR","INSONLAR · KELIB CHIQISH · TARIX","IKKI G‘ILDIRAK · MOTOTSIKL","MUHANDISLIK · INNOVATSIYA","POYGA · UNUMDORLIK","AVLODLAR · MODEL QATORLARI","O‘ZIGA XOSLIK · MADANIYAT"],
-      quizStart: "SAVOL 01 / 03", quizNext: "KEYINGI SAVOL", quizAgain: "QAYTA O‘YNASH", quizDone: "BOSQICH YAKUNLANDI",
+      quizQuestionWord:"SAVOL", quizScoreWord:"NATIJA", quizStart: "SAVOL 01 / 03", quizNext: "KEYINGI SAVOL", quizAgain: "QAYTA O‘YNASH", quizDone: "BOSQICH YAKUNLANDI",
       quizCorrect: "To‘g‘ri! Juda yaxshi.", quizWrong: "Bu javob to‘g‘ri emas. Izohni o‘qing va keyingisiga o‘ting.", quizResult: "Natijangiz: {score} / 3",
       quizQuestions: [
         {q:"BMW muzeyi ilk bor qaysi yilda ochilgan?",o:["1966","1973","2008","2016"],a:1,e:"BMW muzeyi 1973-yil 18-mayda ochilgan."},
@@ -89,6 +89,46 @@
   };
 
   const words = () => copy[language()];
+
+  const staticText = {
+    en:{
+      cameraLabel:"CAMERA · SELECT A VIEW",viewOverview:"OVERVIEW",viewRotunda:"ROTUNDA",viewEntrance:"ENTRANCE",
+      sceneLabel:"SCENE OPTIONS",nightLabel:"NIGHT LIGHTING",explodedLabel:"EXPLODED VIEW",rampLabel:"SHOW SPIRAL RAMP",floorLabel:"EXPLORE AN EXHIBITION LEVEL",
+      photoKicker:"THE ARCHIVE IN PICTURES",photoTitle:"Inside the<br/><em>museum world.</em>",photoLead:"A visual collection of exhibition spaces, motorsport heritage and newer electric design. Select any photograph to open the larger view.",
+      photoTag1:"01 / MODEL HISTORY",photoCaption1:"Generations on display",photoTag2:"02 / ARCHITECTURE",photoCaption2:"The Bowl after dark",
+      photoTag3:"03 / MOTORSPORT",photoCaption3:"A room for M legends",photoTag4:"04 / BMW CLASSIC",photoCaption4:"Racing heritage",
+      photoTag5:"05 / NEUE KLASSE",photoCaption5:"Electric design, next chapter",
+      explorerKicker:"EXPLORE THE EXHIBITION",explorerTitle:"Seven houses.<br/><em>Seven perspectives.</em>",explorerLead:"Choose a themed exhibition house to explore a different side of BMW history, from design and technology to motorsport and brand culture.",
+      quizKicker:"THE CURATOR’S CHALLENGE",quizTitle:"How much do<br/><em>you remember?</em>",quizLead:"Take a quick three-question tour through the museum’s architecture and BMW history. Each round selects three questions from the archive.",quizTop:"BMW MUSEUM · QUICK QUIZ"
+    },
+    ru:{
+      cameraLabel:"КАМЕРА · ВЫБЕРИТЕ РАКУРС",viewOverview:"ОБЩИЙ ВИД",viewRotunda:"РОТОНДА",viewEntrance:"ВХОД",
+      sceneLabel:"ПАРАМЕТРЫ СЦЕНЫ",nightLabel:"НОЧНОЕ ОСВЕЩЕНИЕ",explodedLabel:"РАЗОБРАННЫЙ ВИД",rampLabel:"ПОКАЗАТЬ ПАНДУС",floorLabel:"ВЫБЕРИТЕ ВЫСТАВОЧНЫЙ УРОВЕНЬ",
+      photoKicker:"МУЗЕЙ В ФОТОГРАФИЯХ",photoTitle:"Внутри<br/><em>мира BMW.</em>",photoLead:"Фотографии выставочных залов, гоночного наследия и нового электрического дизайна. Нажмите на снимок, чтобы открыть его крупнее.",
+      photoTag1:"01 / ИСТОРИЯ МОДЕЛЕЙ",photoCaption1:"Поколения на выставке",photoTag2:"02 / АРХИТЕКТУРА",photoCaption2:"«Чаша» в ночном свете",
+      photoTag3:"03 / АВТОСПОРТ",photoCaption3:"Зал легенд M",photoTag4:"04 / BMW CLASSIC",photoCaption4:"Гоночное наследие",
+      photoTag5:"05 / NEUE KLASSE",photoCaption5:"Новая глава электрического дизайна",
+      explorerKicker:"ИЗУЧИТЕ ЭКСПОЗИЦИЮ",explorerTitle:"Семь домов.<br/><em>Семь историй.</em>",explorerLead:"Выберите тематический выставочный дом и откройте другую сторону истории BMW: от дизайна и технологий до автоспорта и культуры бренда.",
+      quizKicker:"ВЫЗОВ КУРАТОРА",quizTitle:"Что вы<br/><em>запомнили?</em>",quizLead:"Пройдите короткий тест из трёх вопросов об архитектуре музея и истории BMW. В каждом раунде случайно выбираются три вопроса.",quizTop:"МУЗЕЙ BMW · БЫСТРАЯ ВИКТОРИНА"
+    },
+    uz:{
+      cameraLabel:"KAMERA · KO‘RINISHNI TANLANG",viewOverview:"UMUMIY KO‘RINISH",viewRotunda:"ROTUNDA",viewEntrance:"KIRISH",sceneLabel:"SAHNA SOZLAMALARI",
+      nightLabel:"TUNGI YORITISH",explodedLabel:"QATLAMLARGA AJRATISH",rampLabel:"SPIRAL YO‘LAKNI KO‘RSATISH",floorLabel:"KO‘RGAZMA QAVATINI TANLANG",
+      photoKicker:"FOTOSURATLARDA MUZEY",photoTitle:"BMW<br/><em>olamining ichida.</em>",photoLead:"Ko‘rgazma zallari, avtosport merosi va yangi elektr dizaynidan fototanlov. Kattaroq ko‘rish uchun suratni tanlang.",
+      photoTag1:"01 / MODELLAR TARIXI",photoCaption1:"Ko‘rgazmadagi avlodlar",photoTag2:"02 / ME’MORCHILIK",photoCaption2:"Tungi yoritishdagi “Kosacha”",
+      photoTag3:"03 / AVTOSPORT",photoCaption3:"M afsonalari zali",photoTag4:"04 / BMW CLASSIC",photoCaption4:"Poyga merosi",
+      photoTag5:"05 / NEUE KLASSE",photoCaption5:"Elektr dizaynining yangi bosqichi",
+      explorerKicker:"KO‘RGAZMANI O‘RGANING",explorerTitle:"Yetti uy.<br/><em>Yetti qarash.</em>",explorerLead:"Dizayn va texnologiyalardan avtosport hamda brend madaniyatigacha BMW tarixining turli yo‘nalishlarini ochish uchun mavzuli ko‘rgazma uyini tanlang.",
+      quizKicker:"KURATOR SINOVI",quizTitle:"Nimalarni<br/><em>eslab qoldingiz?</em>",quizLead:"Muzey me’morchiligi va BMW tarixi bo‘yicha uchta savoldan iborat qisqa sinovdan o‘ting. Har bosqichda arxivdan uchta savol tanlanadi.",quizTop:"BMW MUZEYI · QISQA TEST"
+    }
+  };
+  function paintExtraLabels(){
+    const labels=staticText[language()];
+    $("[data-bmw-extra]").forEach(el=>{
+      const key=el.dataset.bmwExtra;
+      if(labels[key]!==undefined)el.innerHTML=labels[key];
+    });
+  }
   try {
     const THREE = await import("https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js");
     const renderer = new THREE.WebGLRenderer({canvas:canvas,antialias:true,alpha:true,powerPreference:"high-performance"});
@@ -399,9 +439,12 @@
   let activeHouse=0;
   function paintHouses(){
     const t=words();
-    $$(".bmw-house-tabs button").forEach((button,i)=>{
+    $(".bmw-house-tabs button").forEach((button,i)=>{
       button.classList.toggle("active",i===activeHouse);
       button.setAttribute("aria-selected",String(i===activeHouse));
+      const number=String(i+1).padStart(2,"0");
+      const marker=document.createElement("span");marker.textContent=number;
+      button.replaceChildren(marker,document.createTextNode(" "+t.houseNames[i].toUpperCase()));
     });
     const number=$("#bmwHouseNumber"),title=$("#bmwHouseTitle"),body=$("#bmwHouseText"),fact=$("#bmwHouseFact");
     if(number)number.textContent="EXHIBITION HOUSE / 0"+(activeHouse+1);
@@ -429,7 +472,7 @@
       return;
     }
     const q=t.quizQuestions[quizRound[quizStep]];
-    if(quizStepLabel)quizStepLabel.textContent=(language()==="ru"?"ВОПРОС ":"QUESTION ")+(String(quizStep+1).padStart(2,"0"))+" / 03";
+    if(quizStepLabel)quizStepLabel.textContent=t.quizQuestionWord+" "+(String(quizStep+1).padStart(2,"0"))+" / 03";
     if(quizQuestion)quizQuestion.textContent=q.q;
     if(quizOptions){
       quizOptions.replaceChildren();
@@ -445,14 +488,14 @@
           });
           if(quizFeedback)quizFeedback.textContent=(correct?t.quizCorrect:t.quizWrong)+" "+q.e;
           if(quizNext)quizNext.disabled=false;
-          if(quizScoreLabel)quizScoreLabel.textContent=(language()==="ru"?"СЧЁТ ":"SCORE ")+quizScore+" / "+(quizStep+1);
+          if(quizScoreLabel)quizScoreLabel.textContent=t.quizScoreWord+" "+quizScore+" / "+(quizStep+1);
         });
         quizOptions.appendChild(button);
       });
     }
     if(quizFeedback)quizFeedback.textContent="";
     if(quizProgress)quizProgress.style.width=(quizStep/3*100)+"%";
-    if(quizScoreLabel)quizScoreLabel.textContent=(language()==="ru"?"СЧЁТ ":"SCORE ")+quizScore+" / 3";
+    if(quizScoreLabel)quizScoreLabel.textContent=t.quizScoreWord+" "+quizScore+" / 3";
     if(quizNext){quizNext.disabled=true;quizNext.textContent=t.quizNext;}
   }
   function newQuiz(){
@@ -485,7 +528,7 @@
   // Update the new widget labels when the shared language selector changes.
   document.addEventListener("change",e=>{
     if(e.target&&e.target.id==="languageSelect"){
-      setTimeout(()=>{paintHouses();renderQuiz();const b=$("#bmwAutoBtn span");if(b)b.textContent=autoRotate?words().pause:words().resume;},0);
+      setTimeout(()=>{paintExtraLabels();paintHouses();renderQuiz();const b=$("#bmwAutoBtn span");if(b)b.textContent=autoRotate?words().pause:words().resume;},0);
     }
   });
 })();
