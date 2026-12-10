@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><meta content="#081a21" name="theme-color"/><meta content="A curated BMW automobile museum: iconic models from the first BMW 3/15 PS to the latest Neue Klasse, with an interactive 3D rotunda concept." name="description"/><title>The BMW Car Museum | The Railway Age</title><link href="assets/styles.css?v=20261128-i" rel="stylesheet"/><style>
+<html lang="ru"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><meta content="#081a21" name="theme-color"/><meta content="A curated BMW automobile museum: iconic models from the first BMW 3/15 PS to the latest Neue Klasse, with an interactive 3D rotunda concept." name="description"/><title>The BMW Car Museum | The Railway Age</title><link href="assets/styles.css?v=20261128-i" rel="stylesheet"/><link href="assets/bmw-experience.css?v=20261210" rel="stylesheet"/><style>
 /* Standalone BMW Museum page: retain the Railway Age heritage palette and editorial serif. */
 .bmw-page{overflow:hidden;background:var(--cream);color:var(--ink)}
 .bmw-page h1,.bmw-page h2,.bmw-page h3,.bmw-page h4{font-family:var(--serif);font-weight:400}
@@ -150,6 +150,35 @@
 <p data-bmw-page="controlsText">The concept is organised around a central rotunda, open exhibition decks and a continuous spiral route.</p>
 <div class="bmw-control-buttons"><button id="bmwBuildBtn" type="button"><span data-bmw-page="buildBtn">PLAY BUILD ANIMATION</span><b>↗</b></button><button id="bmwAutoBtn" type="button"><span data-bmw-page="rotateBtn">PAUSE ROTATION</span><b>Ⅱ</b></button><button id="bmwResetBtn" type="button"><span data-bmw-page="resetBtn">RESET 3D VIEW</span><b>⟲</b></button></div>
 <div class="bmw-build-legend"><div><i class="bmw-dot dot-base"></i><span data-bmw-page="legendBase">01 · Foundation</span></div><div><i class="bmw-dot dot-level"></i><span data-bmw-page="legendFloors">02 · Exhibition levels</span></div><div><i class="bmw-dot dot-glass"></i><span data-bmw-page="legendShell">03 · Glass envelope</span></div><div><i class="bmw-dot dot-ramp"></i><span data-bmw-page="legendRamp">04 · Spiral route</span></div></div>
+<div class="bmw-pro-controls">
+  <div class="bmw-pro-block">
+    <span class="bmw-pro-label">CAMERA · SELECT A VIEW</span>
+    <div class="bmw-view-buttons" role="group" aria-label="Camera presets">
+      <button class="active" data-view="overview" type="button">OVERVIEW</button>
+      <button data-view="bowl" type="button">ROTUNDA</button>
+      <button data-view="entrance" type="button">ENTRANCE</button>
+    </div>
+  </div>
+  <div class="bmw-pro-block">
+    <span class="bmw-pro-label">SCENE OPTIONS</span>
+    <div class="bmw-toggle-list">
+      <label><input id="bmwNightToggle" type="checkbox"/> NIGHT LIGHTING</label>
+      <label><input id="bmwExplodedToggle" type="checkbox"/> EXPLODED VIEW</label>
+      <label><input id="bmwRampToggle" type="checkbox" checked/> SHOW SPIRAL RAMP</label>
+    </div>
+  </div>
+  <div class="bmw-pro-block">
+    <span class="bmw-pro-label">EXPLORE AN EXHIBITION LEVEL</span>
+    <div class="bmw-floor-buttons" id="bmwFloorButtons" role="group" aria-label="Select exhibition level">
+      <button class="active" data-floor="0" type="button">01</button>
+      <button data-floor="1" type="button">02</button>
+      <button data-floor="2" type="button">03</button>
+      <button data-floor="3" type="button">04</button>
+      <button data-floor="4" type="button">05</button>
+    </div>
+    <p class="bmw-floor-note" id="bmwFloorNote">Ground plaza and entrance approach.</p>
+  </div>
+</div>
 </aside>
 </div>
 <div class="bmw-model-disclaimer" data-bmw-page="modelDisclaimer">The 3D scene is an original educational concept inspired by circular museum architecture. It is not an official BMW Museum building model or an architectural specification.</div>
@@ -203,127 +232,94 @@
 </div>
 </div>
 </section>
+
+<section class="bmw-photo-wall section" id="bmw-photo-wall">
+  <div class="wrap">
+    <div class="bmw-section-intro reveal">
+      <div><div class="eyebrow">THE ARCHIVE IN PICTURES</div><h2>Inside the<br/><em>museum world.</em></h2></div>
+      <p>A visual collection of exhibition spaces, motorsport heritage and newer electric design. Select any photograph to open the larger view.</p>
+    </div>
+    <div class="bmw-photo-grid">
+      <figure class="bmw-photo-card reveal">
+        <img alt="Classic BMW 3 Series cars exhibited in a BMW Museum gallery" loading="lazy" src="https://bmw.scene7.com/is/image/BMW/Baureihe_3%3A16to7?fit=constrain%2C1&amp;fmt=webp&amp;wid=2560"/>
+        <figcaption><span>01 / MODEL HISTORY</span><strong>Generations on display</strong></figcaption>
+        <button class="bmw-photo-open" type="button" aria-label="Open museum model history photograph"></button>
+      </figure>
+      <figure class="bmw-photo-card reveal">
+        <img alt="BMW Museum in Munich illuminated in blue at night" loading="lazy" src="https://wallpapers.com/images/hd/bmw-museum-in-munich-793cvh34jhso46yu.jpg"/>
+        <figcaption><span>02 / ARCHITECTURE</span><strong>The Bowl after dark</strong></figcaption>
+        <button class="bmw-photo-open" type="button" aria-label="Open BMW Museum exterior photograph"></button>
+      </figure>
+      <figure class="bmw-photo-card reveal">
+        <img alt="BMW M heritage exhibition with classic performance cars" loading="lazy" src="https://www.van-poelgeest.nl/content/uploads/2022/05/BMW-M-Museum.jpg"/>
+        <figcaption><span>03 / MOTORSPORT</span><strong>A room for M legends</strong></figcaption>
+        <button class="bmw-photo-open" type="button" aria-label="Open BMW M exhibition photograph"></button>
+      </figure>
+      <figure class="bmw-photo-card reveal">
+        <img alt="BMW Classic motorsport cars displayed together" loading="lazy" src="https://player.hu/uploads/2023/01/bmw-group-classic-2125.jpg"/>
+        <figcaption><span>04 / BMW CLASSIC</span><strong>Racing heritage</strong></figcaption>
+        <button class="bmw-photo-open" type="button" aria-label="Open BMW Classic motorsport photograph"></button>
+      </figure>
+      <figure class="bmw-photo-card reveal">
+        <img alt="Blue BMW iX3 Neue Klasse electric vehicle" loading="lazy" src="https://res.cloudinary.com/finn-auto/image/fetch/q_auto%2Cf_auto%2Cc_limit/https%3A/cdn.cosmicjs.com/36d11a80-8f04-11f0-97c7-27ca3b174f96-BMWiX3Exterieur.png"/>
+        <figcaption><span>05 / NEUE KLASSE</span><strong>Electric design, next chapter</strong></figcaption>
+        <button class="bmw-photo-open" type="button" aria-label="Open BMW iX3 photograph"></button>
+      </figure>
+    </div>
+    <p class="bmw-photo-credits">Image sources: <a href="https://www.bmw-welt.com/en/ausstellungen/ausstellungen-im-bmw-museum/haus-der-baureihe.html" target="_blank" rel="noopener">BMW Welt</a>, <a href="https://wallpapers.com/" target="_blank" rel="noopener">Wallpapers.com</a>, <a href="https://www.van-poelgeest.nl/" target="_blank" rel="noopener">Van Poelgeest</a>, <a href="https://player.hu/" target="_blank" rel="noopener">Player.hu</a> and <a href="https://www.finn.com/" target="_blank" rel="noopener">FINN</a>. Images remain the property of their respective publishers; check reuse terms before redistribution.</p>
+  </div>
+</section>
+<section class="bmw-explorer section">
+  <div class="wrap">
+    <div class="bmw-section-intro reveal">
+      <div><div class="eyebrow light">EXPLORE THE EXHIBITION</div><h2>Seven houses.<br/><em>Seven perspectives.</em></h2></div>
+      <p>Choose a themed exhibition house to explore a different side of BMW history, from design and technology to motorsport and brand culture.</p>
+    </div>
+    <div class="bmw-houses-layout">
+      <div class="bmw-house-tabs" role="tablist" aria-label="BMW Museum exhibition houses">
+        <button class="active" type="button" role="tab" aria-selected="true" data-house="0"><span>01</span> HOUSE OF DESIGN</button>
+        <button type="button" role="tab" aria-selected="false" data-house="1"><span>02</span> HOUSE OF THE COMPANY</button>
+        <button type="button" role="tab" aria-selected="false" data-house="2"><span>03</span> HOUSE OF MOTORCYCLES</button>
+        <button type="button" role="tab" aria-selected="false" data-house="3"><span>04</span> HOUSE OF TECHNOLOGY</button>
+        <button type="button" role="tab" aria-selected="false" data-house="4"><span>05</span> HOUSE OF MOTORSPORT</button>
+        <button type="button" role="tab" aria-selected="false" data-house="5"><span>06</span> HOUSE OF THE SERIES</button>
+        <button type="button" role="tab" aria-selected="false" data-house="6"><span>07</span> HOUSE OF THE BRAND</button>
+      </div>
+      <div class="bmw-house-detail" role="tabpanel" aria-live="polite">
+        <span class="bmw-house-number" id="bmwHouseNumber">EXHIBITION HOUSE / 01</span>
+        <h3 id="bmwHouseTitle">House of Design</h3>
+        <p id="bmwHouseText">Follow the design process from first sketches and early ideas to the proportions, surfaces and details that define a BMW.</p>
+        <div class="bmw-house-fact" id="bmwHouseFact">DESIGN · FORM · MATERIAL</div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="bmw-quiz section">
+  <div class="wrap">
+    <div class="bmw-section-intro reveal">
+      <div><div class="eyebrow">THE CURATOR’S CHALLENGE</div><h2>How much do<br/><em>you remember?</em></h2></div>
+      <p>Take a quick three-question tour through the museum’s architecture and BMW history. Each round selects three questions from the archive.</p>
+    </div>
+    <div class="bmw-quiz-panel reveal">
+      <div class="bmw-quiz-top"><span id="bmwQuizStep">QUESTION 01 / 03</span><span>BMW MUSEUM · QUICK QUIZ</span></div>
+      <div class="bmw-quiz-progress"><span id="bmwQuizProgress"></span></div>
+      <h3 class="bmw-quiz-question" id="bmwQuizQuestion">In which year did the BMW Museum first open?</h3>
+      <div class="bmw-quiz-options" id="bmwQuizOptions"></div>
+      <p class="bmw-quiz-feedback" id="bmwQuizFeedback" aria-live="polite"></p>
+      <div class="bmw-quiz-bottom"><span class="bmw-quiz-score" id="bmwQuizScore">SCORE 0 / 3</span><button class="bmw-quiz-next" id="bmwQuizNext" type="button" disabled>NEXT QUESTION</button></div>
+    </div>
+  </div>
+</section>
+<dialog class="bmw-photo-dialog" id="bmwPhotoDialog">
+  <button class="bmw-dialog-close" id="bmwDialogClose" type="button"><span>IMAGE VIEWER</span><span>CLOSE ×</span></button>
+  <img id="bmwDialogImage" alt="" src=""/>
+  <p class="bmw-dialog-caption" id="bmwDialogCaption"></p>
+</dialog>
 <section class="bmw-end section paper">
 <div class="wrap bmw-end-wrap"><div class="eyebrow" data-bmw-page="endKicker">THE COLLECTION CONTINUES</div><h2 data-bmw-page="endTitle">From the first<br/><em>to the next.</em></h2><p data-bmw-page="endText">Explore the BMW Group’s official historic model archive for more generations, specifications and individual model records.</p><a class="bmw-end-link" data-bmw-page="archiveAll" href="https://www.bmwgroup-classic.com/en/models.html" rel="noopener" target="_blank">OPEN THE BMW CLASSIC ARCHIVE ↗</a></div>
 </section>
 </main>
-<footer class="footer"><a class="brand" href="index.html"><span class="brand-mark">RA</span><span class="brand-type"><small>THE</small> RAILWAY AGE</span></a><div class="footer-nav"><a href="index.html">Home</a><a href="timeline.html">Chronology</a><a href="anatomy.html">Anatomy</a><a href="engineering.html">Engineering</a><a href="evolution.html">Evolution</a><a href="aviation.html">Aviation</a><a href="collection.html">Collection</a><a href="bmw.html">BMW Museum</a></div><p>THE RAILWAY AGE · A MUSEUM OF MOTION</p><p>RAILWAYS · ENGINEERING · FLIGHT</p><p class="credits">Selected heritage images: Wikimedia Commons contributors. Image credits and reuse terms are listed on the Collection page.</p></footer><script src="assets/app.js?v=20261128-i"></script><script type="module">
-(async()=>{
- const canvas=document.getElementById('bmw3dCanvas');
- const stage=document.getElementById('bmw3dStage');
- const fallback=document.getElementById('bmw3dFallback');
- const status=document.getElementById('bmwBuildStatus');
- const buildButton=document.getElementById('bmwBuildBtn');
- const autoButton=document.getElementById('bmwAutoBtn');
- const resetButton=document.getElementById('bmwResetBtn');
- if(!canvas||!stage)return;
- try{
-  const THREE=await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js');
-  const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
-  renderer.outputColorSpace=THREE.SRGBColorSpace;
-  renderer.toneMapping=THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure=1.12;
-  const scene=new THREE.Scene();
-  const camera=new THREE.PerspectiveCamera(37,1,.1,120);
-  const target=new THREE.Vector3(0,4.3,0);
-  let cameraDistance=25,dragging=false,lastX=0,lastY=0,autoRotate=true,buildStart=performance.now(),building=true;
-  const root=new THREE.Group();scene.add(root);
-  scene.add(new THREE.HemisphereLight(0xe7dcc4,0x172b32,2.2));
-  const keyLight=new THREE.DirectionalLight(0xffe5bd,3.2);keyLight.position.set(13,20,14);scene.add(keyLight);
-  const rimLight=new THREE.DirectionalLight(0x7db2bc,1.6);rimLight.position.set(-13,12,-8);scene.add(rimLight);
-  const floor=new THREE.Mesh(new THREE.CircleGeometry(13,80),new THREE.MeshStandardMaterial({color:0x0a2028,roughness:.88,metalness:.16}));floor.rotation.x=-Math.PI/2;floor.position.y=-.18;scene.add(floor);
-  const grid=new THREE.GridHelper(26,26,0x9a8661,0x45616a);grid.position.y=-.16;grid.material.transparent=true;grid.material.opacity=.18;scene.add(grid);
-  const goldMat=new THREE.MeshStandardMaterial({color:0xc6a16a,metalness:.56,roughness:.32});
-  const stoneMat=new THREE.MeshStandardMaterial({color:0x9c927f,metalness:.18,roughness:.72});
-  const paleMat=new THREE.MeshStandardMaterial({color:0xe4d6b8,metalness:.25,roughness:.48});
-  const glassMat=new THREE.MeshPhysicalMaterial({color:0x75a5ad,metalness:.12,roughness:.2,transparent:true,opacity:.18,side:THREE.DoubleSide,depthWrite:false});
-  const baseGroup=new THREE.Group();root.add(baseGroup);
-  const base=new THREE.Mesh(new THREE.CylinderGeometry(9.5,9.8,.36,96),stoneMat);base.position.y=.18;baseGroup.add(base);
-  const baseRim=new THREE.Mesh(new THREE.TorusGeometry(9.5,.1,10,96),goldMat);baseRim.rotation.x=Math.PI/2;baseRim.position.y=.38;baseGroup.add(baseRim);
-  const coreGroup=new THREE.Group();root.add(coreGroup);
-  const coreGeo=new THREE.CylinderGeometry(1.9,2.2,9.4,48,1);coreGeo.translate(0,4.85,0);
-  const core=new THREE.Mesh(coreGeo,new THREE.MeshStandardMaterial({color:0x30474d,metalness:.5,roughness:.38}));coreGroup.add(core);
-  const coreLine=new THREE.Mesh(new THREE.CylinderGeometry(2.22,2.22,9.6,48,1,true),new THREE.MeshStandardMaterial({color:0xe4d6b8,metalness:.35,roughness:.46,wireframe:true,transparent:true,opacity:.22}));coreLine.position.y=4.8;coreGroup.add(coreLine);
-  const deckGroups=[];
-  for(let i=0;i<5;i++){
-   const level=new THREE.Group();level.position.y=.75+i*2.05;root.add(level);deckGroups.push(level);
-   const deck=new THREE.Mesh(new THREE.RingGeometry(5.55,8.55,96),i%2?paleMat:stoneMat);deck.rotation.x=-Math.PI/2;level.add(deck);
-   const outer=new THREE.Mesh(new THREE.TorusGeometry(8.52,.075,10,96),goldMat);outer.rotation.x=Math.PI/2;level.add(outer);
-   const inner=new THREE.Mesh(new THREE.TorusGeometry(5.55,.055,8,96),paleMat);inner.rotation.x=Math.PI/2;level.add(inner);
-   for(let n=0;n<20;n++){
-    const a=n/20*Math.PI*2,r=8.25;
-    const pillar=new THREE.Mesh(new THREE.CylinderGeometry(.055,.07,1.15,8),paleMat);
-    pillar.position.set(Math.cos(a)*r,.55,Math.sin(a)*r);level.add(pillar);
-   }
-   const displayRing=new THREE.Mesh(new THREE.TorusGeometry(3.6,.035,7,80),new THREE.MeshStandardMaterial({color:0x9cb2ad,transparent:true,opacity:.55}));displayRing.rotation.x=Math.PI/2;displayRing.position.y=.12;level.add(displayRing);
-  }
-  const facadeGroup=new THREE.Group();root.add(facadeGroup);
-  const shellGeo=new THREE.CylinderGeometry(8.85,8.95,9.85,96,1,true);shellGeo.translate(0,4.95,0);
-  const shell=new THREE.Mesh(shellGeo,glassMat);facadeGroup.add(shell);
-  for(let i=0;i<48;i++){
-   const a=i/48*Math.PI*2,r=8.87;
-   const mullion=new THREE.Mesh(new THREE.BoxGeometry(.07,9.8,.09),new THREE.MeshStandardMaterial({color:0xb9c5bb,metalness:.35,roughness:.38}));
-   mullion.position.set(Math.sin(a)*r,4.95,Math.cos(a)*r);mullion.rotation.y=a;facadeGroup.add(mullion);
-  }
-  const levelBands=new THREE.Group();root.add(levelBands);
-  for(let i=0;i<5;i++){
-   const y=.75+i*2.05;
-   const band=new THREE.Mesh(new THREE.TorusGeometry(8.9,.045,8,96),goldMat);band.rotation.x=Math.PI/2;band.position.y=y;levelBands.add(band);
-  }
-  const roofGroup=new THREE.Group();root.add(roofGroup);
-  const roof=new THREE.Mesh(new THREE.CylinderGeometry(8.95,8.45,.24,96),paleMat);roof.position.y=9.95;roofGroup.add(roof);
-  const crown=new THREE.Mesh(new THREE.TorusGeometry(6.0,.08,10,96),goldMat);crown.rotation.x=Math.PI/2;crown.position.y=10.1;roofGroup.add(crown);
-  // Continuous spiral ramp as a real ribbon surface, revealed progressively during construction.
-  const steps=500,innerR=5.9,outerR=8.35,turns=3.15,topY=9.55,positions=[],indices=[];
-  for(let i=0;i<=steps;i++){
-   const t=i/steps,a=t*turns*Math.PI*2,y=.55+t*topY;
-   positions.push(Math.cos(a)*innerR,y,Math.sin(a)*innerR,Math.cos(a)*outerR,y,Math.sin(a)*outerR);
-   if(i<steps){const k=i*2;indices.push(k,k+1,k+2,k+1,k+3,k+2);}
-  }
-  const rampGeometry=new THREE.BufferGeometry();rampGeometry.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));rampGeometry.setIndex(indices);rampGeometry.computeVertexNormals();rampGeometry.setDrawRange(0,0);
-  const rampMaterial=new THREE.MeshStandardMaterial({color:0xc6a16a,metalness:.34,roughness:.42,side:THREE.DoubleSide});
-  const ramp=new THREE.Mesh(rampGeometry,rampMaterial);root.add(ramp);
-  const railCurve=[];
-  for(let i=0;i<=steps;i++){const t=i/steps,a=t*turns*Math.PI*2;railCurve.push(new THREE.Vector3(Math.cos(a)*(outerR+.08),.55+t*topY+.12,Math.sin(a)*(outerR+.08)));}
-  const railPath=new THREE.CatmullRomCurve3(railCurve);
-  const railGeometry=new THREE.TubeGeometry(railPath,steps,.055,7,false);const rail=new THREE.Mesh(railGeometry,goldMat);root.add(rail);rail.visible=false;
-  const innerRailCurve=[];
-  for(let i=0;i<=steps;i++){const t=i/steps,a=t*turns*Math.PI*2;innerRailCurve.push(new THREE.Vector3(Math.cos(a)*(innerR-.06),.55+t*topY+.08,Math.sin(a)*(innerR-.06)));}
-  const innerRail=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(innerRailCurve),steps,.038,6,false),paleMat);root.add(innerRail);innerRail.visible=false;
-  const parts=[
-   {group:coreGroup,start:450,duration:950},
-   {group:deckGroups[0],start:850,duration:550},{group:deckGroups[1],start:1200,duration:550},{group:deckGroups[2],start:1550,duration:550},{group:deckGroups[3],start:1900,duration:550},{group:deckGroups[4],start:2250,duration:550},
-   {group:facadeGroup,start:2850,duration:1250},{group:levelBands,start:3200,duration:800},{group:roofGroup,start:3900,duration:850}
-  ];
-  const ease=t=>1-Math.pow(1-Math.max(0,Math.min(1,t)),3);
-  function setBuild(p){
-   const ms=p*4900;
-   parts.forEach(item=>{const v=ease((ms-item.start)/item.duration);item.group.scale.setScalar(Math.max(.001,v));});
-   const rampStart=2350,rampDuration=2400,rampP=ease((ms-rampStart)/rampDuration);rampGeometry.setDrawRange(0,Math.floor(indices.length*rampP));
-   rail.visible=rampP>.99;innerRail.visible=rampP>.99;
-   if(status){const labels=['FOUNDATION','CENTRAL CORE','EXHIBITION LEVELS','GLASS ENVELOPE','SPIRAL ROUTE','ROOF COMPLETE'];const idx=p>.96?5:p>.62?4:p>.48?3:p>.2?2:p>.09?1:0;status.textContent=labels[idx]+' · '+Math.round(p*100)+'%';}
-  }
-  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function replayBuild(){building=true;buildStart=performance.now();if(reduced){building=false;setBuild(1);}else setBuild(0);}
-  function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
-  const resizeObserver=new ResizeObserver(resize);resizeObserver.observe(stage);resize();
-  let yaw=.55,pitch=.24;
-  function updateCamera(){camera.position.set(target.x+Math.sin(yaw)*cameraDistance,target.y+Math.sin(pitch)*cameraDistance*.72,target.z+Math.cos(yaw)*cameraDistance);camera.lookAt(target);}
-  updateCamera();
-  canvas.addEventListener('pointerdown',e=>{dragging=true;lastX=e.clientX;lastY=e.clientY;canvas.setPointerCapture(e.pointerId);});
-  canvas.addEventListener('pointermove',e=>{if(!dragging)return;const dx=e.clientX-lastX,dy=e.clientY-lastY;lastX=e.clientX;lastY=e.clientY;yaw+=dx*.008;pitch=Math.max(-.18,Math.min(.72,pitch+dy*.004));updateCamera();});
-  canvas.addEventListener('pointerup',()=>dragging=false);canvas.addEventListener('pointercancel',()=>dragging=false);
-  canvas.addEventListener('wheel',e=>{e.preventDefault();cameraDistance=Math.max(14,Math.min(36,cameraDistance+e.deltaY*.018));updateCamera();},{passive:false});
-  buildButton?.addEventListener('click',replayBuild);
-  autoButton?.addEventListener('click',()=>{autoRotate=!autoRotate;const label=autoRotate?'PAUSE ROTATION':'RESUME ROTATION';const lang=document.documentElement.lang;const text=lang==='ru'?(autoRotate?'ОСТАНОВИТЬ ВРАЩЕНИЕ':'ВОЗОБНОВИТЬ ВРАЩЕНИЕ'):lang==='uz'?(autoRotate?'AYLANISHNI TO‘XTATISH':'AYLANISHNI DAVOM ETTIRISH'):label;autoButton.querySelector('span').textContent=text;autoButton.querySelector('b').textContent=autoRotate?'Ⅱ':'▶';});
-  resetButton?.addEventListener('click',()=>{yaw=.55;pitch=.24;cameraDistance=25;updateCamera();});
-  if(reduced){building=false;setBuild(1);}else setBuild(0);
-  function frame(now){requestAnimationFrame(frame);if(building){const p=Math.min(1,(now-buildStart)/4900);setBuild(p);if(p>=1)building=false;}if(autoRotate&&!dragging){yaw+=.0017;updateCamera();}renderer.render(scene,camera);}
-  requestAnimationFrame(frame);
- }catch(error){canvas.hidden=true;fallback.hidden=false;if(status)status.textContent='STATIC PREVIEW · 3D UNAVAILABLE';console.warn('BMW 3D viewer unavailable:',error);}
-})();
-</script><script>
+<footer class="footer"><a class="brand" href="index.html"><span class="brand-mark">RA</span><span class="brand-type"><small>THE</small> RAILWAY AGE</span></a><div class="footer-nav"><a href="index.html">Home</a><a href="timeline.html">Chronology</a><a href="anatomy.html">Anatomy</a><a href="engineering.html">Engineering</a><a href="evolution.html">Evolution</a><a href="aviation.html">Aviation</a><a href="collection.html">Collection</a><a href="bmw.html">BMW Museum</a></div><p>THE RAILWAY AGE · A MUSEUM OF MOTION</p><p>RAILWAYS · ENGINEERING · FLIGHT</p><p class="credits">Selected heritage images: Wikimedia Commons contributors. Image credits and reuse terms are listed on the Collection page.</p></footer><script src="assets/app.js?v=20261128-i"></script><script type="module" src="assets/bmw-experience.js?v=20261210"></script><script>
 (()=>{
  const pageCopy={
  en:{heroKicker:'A SEPARATE COLLECTION · 1929—TODAY',heroEyebrow:'THE AUTOMOBILE MUSEUM',heroTitle1:'The BMW',heroTitle2:'car story.',heroText:'From the first small BMW to the V12 flagships, M legends, ALPINA rarities and electric Neue Klasse. A curated journey through the cars that made the marque.',exploreCars:'EXPLORE THE COLLECTION',seeBuilding:'SEE THE MUSEUM MODEL',buildingKicker:'ARCHITECTURE IN MOTION',buildingTitle:'Watch the museum<br><em>take shape.</em>',buildingIntro:'A rotunda-inspired exhibition concept, assembled level by level. Drag the model to rotate it, use the wheel to zoom, or replay the construction sequence.',fallbackText:'A static architectural preview is shown because the 3D engine could not start.',buildReady:'MODEL READY · DRAG TO ROTATE',controlsTitle:'The building<br>in layers.',controlsText:'The concept is organised around a central rotunda, open exhibition decks and a continuous spiral route.',buildBtn:'PLAY BUILD ANIMATION',rotateBtn:'PAUSE ROTATION',resetBtn:'RESET 3D VIEW',legendBase:'01 · Foundation',legendFloors:'02 · Exhibition levels',legendShell:'03 · Glass envelope',legendRamp:'04 · Spiral route',modelDisclaimer:'The 3D scene is an original educational concept inspired by circular museum architecture. It is not an official BMW Museum building model or an architectural specification.',originsKicker:'THE BEGINNING · 1929',originsTitle:'It started<br><em>with a small car.</em>',originsIntro:'BMW’s car story begins with the 3/15 PS. The models that followed turned a modest start into a language of engineering, character and design.',originText:'The first automobile to carry the BMW emblem entered production in 1929. Based on the Dixi small car, it introduced BMW to a new world: the automobile.',archive315:'BMW GROUP CLASSIC MODEL RECORD ↗',modelsKicker:'THE CURATOR’S SELECTION',modelsTitle:'Icons across<br><em>the decades.</em>',modelsIntro:'A selection of landmark BMW automobiles — from the first production car to luxury flagships, M cars, ALPINA rarities and modern electric models.',filterAll:'ALL ICONS',filterClassic:'CLASSICS',filterLuxury:'LUXURY',filterM:'BMW M',filterAlpina:'ALPINA',filterSuv:'X / SUV',filterElectric:'ELECTRIC',car315:'The first production automobile to wear the BMW emblem, developed from the Dixi small car.',car328:'A light, elegant sports car whose racing success made it one of BMW’s pre-war icons.',car507:'A rare V8 roadster remembered for its sculpted proportions and lasting design influence.',carIsetta:'The compact bubble car became a vital part of BMW’s post-war recovery and a familiar city icon.',car2002:'A compact two-door that helped define the sporting character of the modern BMW saloon.',carE30:'The first M3 began a motorsport-bred line that became one of BMW’s most recognisable performance names.',carE38:'The third-generation 7 Series combined restrained design with a 5.4-litre V12 in the 750i.',carE39:'A celebrated executive saloon with a naturally aspirated 5.0-litre V8 and 400 hp.',carB10:'A rare high-performance grand touring saloon, expressing ALPINA’s blend of speed and long-distance refinement.',carB12:'A hand-finished V12 flagship based on the E38 7 Series, combining high-speed performance with comfort.',carX5:'The first X5 created a new chapter for BMW by combining road-focused dynamics with an SUV body.',carX7:'BMW’s full-size luxury SAV, introduced as the largest model in the X family.',carI8:'A plug-in hybrid sports car that brought lightweight construction and electrified performance into the spotlight.',carIX3:'The first production Neue Klasse model began a new chapter in BMW electric design and technology.',carI3:'The all-electric eighth-generation 3 Series brings Neue Klasse technology into BMW’s core model range.',noModels:'No models match this filter.',alpinaKicker:'A DISTINCTIVE CHAPTER',alpinaTitle:'Refinement<br><em>with its own character.</em>',alpinaText:'For decades, ALPINA developed distinctive BMW-based automobiles known for combining high performance with exceptional long-distance comfort. In 2026, BMW ALPINA entered a new chapter as an exclusive marque within the BMW Group.',alpinaUpdate:'The next BMW ALPINA B7 and XB7 models have been announced for 2027; they are future models, not 2026 production cars.',alpinaLink:'READ THE BMW ALPINA STORY ↗',endKicker:'THE COLLECTION CONTINUES',endTitle:'From the first<br><em>to the next.</em>',endText:'Explore the BMW Group’s official historic model archive for more generations, specifications and individual model records.',archiveAll:'OPEN THE BMW CLASSIC ARCHIVE ↗'},
